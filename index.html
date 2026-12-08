@@ -7,17 +7,22 @@
 <title>口腔解剖生理学刷题</title>
 <style>
 :root{
-  --bg:#f4f6fb; --card:#fff; --card2:#f8faff; --primary:#2f6bef; --primary-2:#5b8bff;
-  --primary-soft:#e8efff; --green:#12a06a; --green-soft:#e6f7f0; --red:#e5484d;
-  --red-soft:#fdecec; --amber:#f2a03d; --amber-soft:#fff4e5;
-  --text:#1f2633; --sub:#6b7688; --line:#e6eaf3; --shadow:0 6px 20px rgba(31,45,80,.07);
+  --bg:#f4f5fd; --bg2:#ececf9; --card:#ffffff; --card2:#f5f5fd;
+  --primary:#4a44e6; --primary-2:#7b5cf0; --primary-soft:#eceafd;
+  --green:#12a06a; --green-soft:#e6f7f0; --red:#e5484d; --red-soft:#fdecec;
+  --amber:#e0912f; --amber-soft:#fdf1de;
+  --text:#16182b; --sub:#71768f; --line:#ecebf7;
+  --shadow:0 8px 24px rgba(58,62,130,.06);
+  --shadow-lg:0 18px 46px rgba(58,62,130,.10);
   --fs:16px;
 }
 html[data-theme="dark"]{
-  --bg:#0f131a; --card:#181d27; --card2:#1e2430; --primary:#4b82ff; --primary-2:#7aa2ff;
-  --primary-soft:rgba(75,130,255,.14); --green:#2fbf87; --green-soft:rgba(47,191,135,.14);
-  --red:#ff6b70; --red-soft:rgba(255,107,112,.14); --amber:#f5b04f; --amber-soft:rgba(245,176,79,.14);
-  --text:#e8ecf5; --sub:#8b95a8; --line:#272e3c; --shadow:0 6px 20px rgba(0,0,0,.35);
+  --bg:#0d0f17; --bg2:#151827; --card:#171a26; --card2:#1e2231;
+  --primary:#7d78ff; --primary-2:#a78bfa; --primary-soft:rgba(125,120,255,.16);
+  --green:#33c08c; --green-soft:rgba(51,192,140,.14); --red:#ff6b70; --red-soft:rgba(255,107,112,.14);
+  --amber:#f0b357; --amber-soft:rgba(240,179,87,.14);
+  --text:#e9ebf6; --sub:#8f95ad; --line:#262b3b;
+  --shadow:0 8px 24px rgba(0,0,0,.32); --shadow-lg:0 18px 46px rgba(0,0,0,.42);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
@@ -25,119 +30,148 @@ html,body{margin:0;padding:0;background:var(--bg);color:var(--text);
   font-size:16px;line-height:1.6;transition:background .2s,color .2s}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 input{font-family:inherit}
-.wrap{max-width:760px;margin:0 auto;padding:0 14px}
-#app{min-height:100vh;padding-bottom:76px}
-/* 顶栏 */
-.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);
-  backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.top-in{max-width:760px;margin:0 auto;height:56px;display:flex;align-items:center;gap:8px;padding:0 12px}
-.top h1{font-size:17px;margin:0;font-weight:600;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.icon-btn{width:36px;height:36px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--sub)}
-.icon-btn:active{background:var(--card2)}
-/* 底部导航 */
-.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--card) 96%,transparent);
-  backdrop-filter:blur(12px);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.tabbar-in{max-width:760px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr)}
-.tab{display:flex;flex-direction:column;align-items:center;gap:1px;padding:8px 0 6px;color:var(--sub);font-size:11px}
-.tab .ic{font-size:19px;line-height:1}
-.tab.on{color:var(--primary);font-weight:600}
-/* 首页 */
-.hero{padding:16px 2px 4px}
-.hero h2{margin:0 0 4px;font-size:22px}
-.hero p{margin:0;color:var(--sub);font-size:13px}
-/* 首页封面 */
-main.wrap:has(.cover){max-width:1060px}
-body:has(.cover) .top-in,body:has(.cover) .tabbar-in{max-width:1060px}
-.home-body{max-width:800px;margin:0 auto}
-.cover{position:relative;overflow:hidden;border-radius:28px;padding:38px 40px 30px;color:#fff;
-  background:linear-gradient(135deg,#0a1733 0%,#123a7a 48%,#0d6b8c 100%);
-  box-shadow:0 26px 70px rgba(12,35,80,.32);isolation:isolate;margin-top:14px}
-.cover::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(circle at 70% 40%,#000 0%,transparent 75%);mask-image:radial-gradient(circle at 70% 40%,#000 0%,transparent 75%);opacity:.6;z-index:-1}
-.cover-orb{position:absolute;border-radius:50%;filter:blur(40px);opacity:.55;z-index:-1;pointer-events:none}
-.cover-orb.o1{width:320px;height:320px;right:-70px;top:-110px;background:radial-gradient(circle,#37d0ff,transparent 65%)}
-.cover-orb.o2{width:260px;height:260px;left:-90px;bottom:-120px;background:radial-gradient(circle,#5b7cff,transparent 65%)}
-.cover-orb.o3{width:200px;height:200px;right:28%;bottom:-130px;background:radial-gradient(circle,#9b6bff,transparent 65%)}
-.cover-tooth{position:absolute;right:34px;top:50%;transform:translateY(-50%) rotate(-8deg);width:240px;height:auto;color:#8fd8ff;opacity:.13;z-index:-1}
-.cover-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.cover-pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(8px);font-size:12px;letter-spacing:.4px}
-.cover-pill i{width:6px;height:6px;border-radius:50%;background:#5ef0c0;box-shadow:0 0 0 4px rgba(94,240,192,.16)}
-.cover-en{margin-left:auto;font-size:10.5px;letter-spacing:2.4px;color:rgba(255,255,255,.5)}
-.cover h2{position:relative;margin:22px 0 10px;font-size:44px;line-height:1.12;letter-spacing:-1.2px;font-weight:800}
-.cover h2 span{background:linear-gradient(90deg,#fff 0%,#9fe6ff 55%,#7fb2ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.cover-sub{position:relative;margin:0;max-width:560px;font-size:14px;line-height:1.7;color:rgba(255,255,255,.7)}
-.cover-stats{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:26px;max-width:620px}
-.cover-stats div{padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.13);backdrop-filter:blur(10px)}
-.cover-stats b{display:block;font-size:22px;line-height:1.15;font-weight:750}
-.cover-stats span{font-size:11px;color:rgba(255,255,255,.58)}
-.cover-cta{position:relative;display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
-.cover-btn{height:46px;padding:0 22px;border-radius:12px;font-size:14.5px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:transform .15s,box-shadow .15s}
-.cover-btn:active{transform:translateY(1px)}
-.cover-btn.main{background:#fff;color:#10254d;box-shadow:0 10px 24px rgba(0,0,0,.18)}
-.cover-btn.main span{font-size:17px;line-height:1}
-.cover-btn.ghost{background:rgba(255,255,255,.09);color:#fff;border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(8px)}
-.cover-progress{position:relative;margin-top:26px;max-width:620px}
-.cp-h{display:flex;justify-content:space-between;font-size:11.5px;color:rgba(255,255,255,.6);margin-bottom:8px}
-.cp-h b{color:#fff;font-weight:600}
-.cp-bar{height:6px;border-radius:99px;background:rgba(255,255,255,.16);overflow:hidden}
-.cp-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#67e8f9,#7aa2ff);transition:width .3s}
-.home-body{padding-top:2px}
-@media(max-width:720px){
-  .cover{border-radius:22px;padding:26px 22px 24px;margin-top:10px}
-  .cover h2{font-size:32px;margin-top:18px}
-  .cover-sub{font-size:13px}
-  .cover-stats{grid-template-columns:repeat(2,1fr);gap:8px;margin-top:20px;max-width:none}
-  .cover-stats div{padding:10px 12px}
-  .cover-stats b{font-size:19px}
-  .cover-tooth{width:150px;right:-20px;opacity:.09}
-  .cover-en{display:none}
-  .cover-cta{margin-top:20px}
-  .cover-btn{flex:1;padding:0 14px}
-  .cover-progress{margin-top:20px;max-width:none}
-}
-.card{background:var(--card);border-radius:16px;box-shadow:var(--shadow)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px}
+#app{min-height:100vh;padding-bottom:96px}
+
+/* ===== 顶栏（品牌 + 导航 + 子页标题） ===== */
+.site-head{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--card) 92%,transparent);
+  backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.chrome{max-width:1000px;margin:0 auto;padding:11px 16px 9px;display:flex;align-items:center;gap:11px}
+.brand{display:flex;align-items:center;gap:11px;flex:1;min-width:0}
+.brand-logo{width:44px;height:44px;flex:0 0 44px;border-radius:15px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#5b6cff,#8b5cf6);box-shadow:0 8px 18px rgba(91,108,255,.28)}
+.brand-logo svg{width:25px;height:25px;color:#fff}
+.brand-txt{display:flex;flex-direction:column;gap:0;min-width:0}
+.brand-txt b{font-size:16px;font-weight:800;letter-spacing:-.3px;line-height:1.35;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand-txt span{font-size:11px;color:var(--sub);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ghost-btn{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:var(--card2);color:var(--sub);
+  font-size:16px;display:flex;align-items:center;justify-content:center}
+.ghost-btn:active{opacity:.7}
+
+.tabbar{display:block}
+.tabbar-in{max-width:1000px;margin:0 auto;padding:0 12px 9px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabbar-in::-webkit-scrollbar{display:none}
+.tab{padding:7px 15px;border-radius:999px;font-size:13.5px;color:var(--sub);font-weight:600;white-space:nowrap;transition:.18s}
+.tab .ic{display:none}
+.tab.on{background:var(--primary-soft);color:var(--primary)}
+.tab:active{opacity:.75}
+
+.top{position:static;background:transparent;border:none}
+.top:has(> .top-in:empty){display:none}
+body[data-view="quiz"] .chrome{display:none}
+body[data-view="quiz"] .tabbar{display:none!important}
+body[data-view="quiz"] .top-in{border-top:none;height:52px}
+.top-in{max-width:1000px;margin:0 auto;height:46px;display:flex;align-items:center;gap:8px;padding:0 12px;
+  border-top:1px solid var(--line)}
+.top h1{font-size:14.5px;margin:0;font-weight:700;flex:1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.icon-btn{width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-size:19px;color:var(--sub);background:var(--card2)}
+.icon-btn:active{opacity:.7}
+
+/* ===== 首页 Hero ===== */
+.hero{position:relative;overflow:hidden;margin-top:16px;border-radius:26px;padding:32px 32px 28px;
+  background:linear-gradient(158deg,#eef0ff 0%,#f5f1ff 52%,#fdf6ff 100%)}
+html[data-theme="dark"] .hero{background:linear-gradient(158deg,#1b1f33 0%,#221c33 55%,#1a1726 100%)}
+.hero::after{content:"";position:absolute;right:-70px;top:-80px;width:280px;height:280px;border-radius:50%;
+  background:radial-gradient(circle,rgba(123,92,240,.18),transparent 68%);pointer-events:none}
+.hero::before{content:"";position:absolute;right:30px;bottom:-26px;width:200px;height:238px;opacity:.07;
+  pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 140'%3E%3Cpath d='M60 8c-10 0-16 5-24 5S20 8 14 16C6 26 10 44 16 58c5 12 8 26 10 40 2 13 6 26 13 26 8 0 8-18 10-32 2-13 4-22 11-22s9 9 11 22c2 14 2 32 10 32 7 0 11-13 13-26 2-14 5-28 10-40 6-14 10-32 2-42-6-8-14-3-22-3s-14-5-24-5z' fill='none' stroke='%234a44e6' stroke-width='6'/%3E%3C/svg%3E") no-repeat center/contain}
+.hero-eyebrow{position:relative;display:inline-block;font-size:10.5px;letter-spacing:2.6px;color:#8b8fc4;font-weight:700}html[data-theme="dark"] .hero-eyebrow{color:#8d90c9}
+.hero-title{position:relative;margin:13px 0 11px;font-size:38px;line-height:1.14;font-weight:900;letter-spacing:-1.3px;color:#141628}
+html[data-theme="dark"] .hero-title{color:#f2f3fb}
+.hero-sub{position:relative;margin:0;max-width:470px;font-size:14px;line-height:1.8;color:#5f6484}
+html[data-theme="dark"] .hero-sub{color:#a2a7c0}
+.hero-actions{position:relative;display:flex;gap:10px;margin-top:21px;flex-wrap:wrap}
+.btn-main{height:48px;padding:0 24px;border-radius:14px;font-size:14.5px;font-weight:700;color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  background:linear-gradient(135deg,#5b53ef,#7b5cf0);box-shadow:0 12px 26px rgba(91,83,239,.28);transition:transform .15s}
+.btn-main:active{transform:translateY(1px)}
+.btn-main span{font-size:16px;line-height:1}
+.btn-ghost{height:48px;padding:0 22px;border-radius:14px;font-size:14.5px;font-weight:600;color:#3d4066;
+  background:var(--card);border:1px solid #e4e3f6;box-shadow:0 4px 14px rgba(58,62,130,.05)}
+html[data-theme="dark"] .btn-ghost{color:#cfd3e6;border-color:#2b3044}
+.btn-ghost:active{transform:translateY(1px)}
+
+/* ===== 数据卡片 ===== */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.stat-card{background:var(--card);border-radius:18px;padding:15px 15px 14px;box-shadow:var(--shadow);
+  display:flex;flex-direction:column;gap:9px}
+.stat-icon{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;
+  font-size:17px;background:var(--primary-soft)}
+.stat-icon.g{background:var(--green-soft)} .stat-icon.a{background:var(--amber-soft)} .stat-icon.p{background:#f3e9ff}
+html[data-theme="dark"] .stat-icon.p{background:rgba(167,139,250,.16)}
+.stat-num{font-size:26px;font-weight:800;line-height:1;letter-spacing:-.6px}
+.stat-num small{font-size:12px;font-weight:600;color:var(--sub);margin-left:1px;letter-spacing:0}
+.stat-label{font-size:12px;color:var(--sub);line-height:1.3}
+
+/* ===== 区块 ===== */
+.block{margin-top:22px}
+.block-h{display:flex;align-items:center;gap:10px;padding:0 4px 10px}
+.block-h h3{margin:0;font-size:17px;font-weight:800;letter-spacing:-.2px;flex:1}
+.block-h .more{font-size:12.5px;color:var(--primary);font-weight:700}
+.list-card{background:var(--card);border-radius:22px;box-shadow:var(--shadow);overflow:hidden}
+.unit-row{display:flex;align-items:center;gap:13px;padding:14px 16px;border-top:1px solid var(--line);
+  width:100%;text-align:left;transition:background .15s}
+.unit-row:first-child{border-top:none}
+.unit-row:active{background:var(--card2)}
+.unit-icon{width:44px;height:44px;flex:0 0 44px;border-radius:14px;display:flex;align-items:center;justify-content:center;
+  font-size:20px;background:var(--primary-soft)}
+.unit-main{flex:1;min-width:0;display:block}
+.unit-title{display:block;font-size:14.5px;font-weight:700;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.unit-meta{font-size:11.5px;color:var(--sub);margin-top:3px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.unit-meta .dot{width:3px;height:3px;border-radius:50%;background:var(--sub);opacity:.5}
+.unit-go{flex:0 0 auto;font-size:12.5px;font-weight:700;color:var(--primary);padding:7px 13px;border-radius:10px;background:var(--primary-soft)}
+.unit-bar{display:block;height:5px;border-radius:99px;background:var(--bg2);overflow:hidden;width:74px;flex:0 0 auto}
+.unit-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--primary-2),var(--primary))}
+
+/* ===== 通用卡片 ===== */
+.card{background:var(--card);border-radius:18px;box-shadow:var(--shadow)}
 .today{margin-top:14px;padding:16px;display:flex;gap:14px;align-items:center}
 .ring{position:relative;width:62px;height:62px;flex:0 0 62px}
 .ring svg{transform:rotate(-90deg)}
-.ring .c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
-.today .t1{font-size:15px;font-weight:600}
+.ring .c{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+.today .t1{font-size:14.5px;font-weight:700}
 .today .t2{font-size:12.5px;color:var(--sub);margin-top:2px}
-.streak{margin-left:auto;text-align:center;background:var(--amber-soft);color:var(--amber);padding:8px 12px;border-radius:12px}
-.streak b{display:block;font-size:19px;line-height:1.1}
+.streak{margin-left:auto;text-align:center;background:var(--amber-soft);color:var(--amber);padding:8px 13px;border-radius:13px}
+.streak b{display:block;font-size:19px;line-height:1.1;font-weight:800}
 .streak span{font-size:11px}
-.searchbox{margin-top:12px;display:flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;
-  padding:11px 14px;color:var(--sub);box-shadow:var(--shadow);font-size:14px}
+.searchbox{margin-top:12px;display:flex;align-items:center;gap:9px;background:var(--card);border-radius:16px;
+  padding:12px 15px;color:var(--sub);box-shadow:var(--shadow);font-size:13.5px}
 .searchbox:active{opacity:.8}
 .cont{margin-top:12px;padding:14px 16px;display:flex;align-items:center;gap:12px;border-left:3px solid var(--primary)}
 .cont .t{flex:1;font-size:14px}
-.cont .t b{display:block;font-size:14.5px}
+.cont .t b{display:block;font-size:14px;font-weight:700}
 .cont .t span{color:var(--sub);font-size:12px}
-.paper{margin-top:14px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
-.paper-h{display:flex;align-items:center;gap:8px;padding:14px 16px 10px}
-.paper-h h3{margin:0;font-size:15.5px;flex:1}
-.tag{font-size:11px;padding:2px 7px;border-radius:6px;background:var(--card2);color:var(--sub)}
+.paper{margin-top:14px;background:var(--card);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.paper-h{display:flex;align-items:center;gap:8px;padding:15px 16px 10px}
+.paper-h h3{margin:0;font-size:15.5px;font-weight:800;flex:1}
+.tag{font-size:11px;padding:2px 8px;border-radius:7px;background:var(--card2);color:var(--sub);font-weight:600}
 .tag.warn{background:var(--amber-soft);color:var(--amber)}
-.sub-row{display:flex;align-items:center;gap:12px;padding:12px 16px;border-top:1px solid var(--line)}
+.sub-row{display:flex;align-items:center;gap:12px;padding:13px 16px;border-top:1px solid var(--line)}
 .sub-row:active{background:var(--card2)}
-.sub-row .name{font-size:14.5px;font-weight:500}
+.sub-row .name{font-size:14.5px;font-weight:700}
 .sub-row .meta{font-size:12px;color:var(--sub);margin-top:2px}
-.bar{height:6px;background:var(--card2);border-radius:3px;overflow:hidden;width:86px}
-.bar i{display:block;height:100%;background:var(--primary);border-radius:3px;transition:width .3s}
-.go{font-size:13px;color:var(--primary);font-weight:600;padding:6px 12px;border-radius:9px;background:var(--primary-soft)}
-/* 答题 */
+.bar{height:5px;background:var(--bg2);border-radius:3px;overflow:hidden;width:74px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--primary-2),var(--primary));border-radius:3px;transition:width .3s}
+.go{font-size:12.5px;color:var(--primary);font-weight:700;padding:7px 13px;border-radius:10px;background:var(--primary-soft)}
+
+/* ===== 答题 ===== */
 .qhead{display:flex;align-items:center;gap:8px;padding:12px 2px 6px;flex-wrap:wrap}
-.qtype{font-size:12px;color:var(--primary);background:var(--primary-soft);padding:3px 9px;border-radius:7px}
+.qtype{font-size:12px;color:var(--primary);background:var(--primary-soft);padding:3px 10px;border-radius:8px;font-weight:700}
 .qno{font-size:12.5px;color:var(--sub);margin-left:auto}
-.kp{font-size:11.5px;color:var(--sub);background:var(--card);padding:3px 8px;border-radius:7px;max-width:100%;
+.kp{font-size:11.5px;color:var(--sub);background:var(--card);padding:3px 9px;border-radius:8px;max-width:100%;
   overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.progress{height:4px;background:var(--card2);border-radius:2px;margin:4px 2px 0;overflow:hidden}
-.progress i{display:block;height:100%;background:var(--primary);transition:width .25s}
-.stem{background:var(--card);border-radius:14px;padding:16px;box-shadow:var(--shadow);font-size:var(--fs);line-height:1.75;
+.progress{height:4px;background:var(--bg2);border-radius:2px;margin:6px 2px 0;overflow:hidden}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--primary-2),var(--primary));transition:width .25s}
+.stem{background:var(--card);border-radius:18px;padding:17px;box-shadow:var(--shadow);font-size:var(--fs);line-height:1.75;
   word-break:break-word;margin-top:10px}
 .opts{margin-top:12px;display:flex;flex-direction:column;gap:10px}
 .opt{display:flex;gap:11px;align-items:flex-start;background:var(--card);border:1.5px solid var(--line);
-  border-radius:13px;padding:13px 14px;font-size:calc(var(--fs) - .5px);line-height:1.6;transition:.15s;text-align:left}
+  border-radius:15px;padding:13px 15px;font-size:calc(var(--fs) - .5px);line-height:1.6;transition:.15s;text-align:left}
 .opt .k{flex:0 0 24px;height:24px;border-radius:50%;background:var(--card2);color:var(--sub);font-size:13px;
   display:flex;align-items:center;justify-content:center;font-weight:700;margin-top:1px}
+.opt:active{background:var(--card2)}
 .opt.sel{border-color:var(--primary);background:var(--primary-soft)}
 .opt.sel .k{background:var(--primary);color:#fff}
 .opt.right{border-color:var(--green);background:var(--green-soft)}
@@ -145,155 +179,203 @@ body:has(.cover) .top-in,body:has(.cover) .tabbar-in{max-width:1060px}
 .opt.wrong{border-color:var(--red);background:var(--red-soft)}
 .opt.wrong .k{background:var(--red);color:#fff}
 .judge-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.judge{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:18px;font-size:20px;font-weight:600;transition:.15s}
+.judge{background:var(--card);border:1.5px solid var(--line);border-radius:15px;padding:18px;font-size:20px;font-weight:700;transition:.15s}
 .judge.sel{border-color:var(--primary);background:var(--primary-soft);color:var(--primary)}
 .judge.right{border-color:var(--green);background:var(--green-soft);color:var(--green)}
 .judge.wrong{border-color:var(--red);background:var(--red-soft);color:var(--red)}
-.feedback{margin-top:14px;border-radius:14px;padding:14px 15px;font-size:14.5px;animation:fade .2s}
+.feedback{margin-top:14px;border-radius:16px;padding:14px 16px;font-size:14.5px;animation:fade .2s}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.feedback.ok{background:var(--green-soft);border:1px solid color-mix(in srgb,var(--green) 25%,transparent)}
-.feedback.no{background:var(--red-soft);border:1px solid color-mix(in srgb,var(--red) 25%,transparent)}
+.feedback.ok{background:var(--green-soft);border:1px solid color-mix(in srgb,var(--green) 22%,transparent)}
+.feedback.no{background:var(--red-soft);border:1px solid color-mix(in srgb,var(--red) 22%,transparent)}
 .fb-title{font-weight:700;display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
 .fb-title .dot{width:20px;height:20px;border-radius:50%;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
 .ok .dot{background:var(--green)} .no .dot{background:var(--red)}
 .exp{margin-top:8px;color:var(--sub);font-size:13.5px;line-height:1.7;white-space:pre-wrap}
 .exp b{color:var(--text)}
-/* 底部操作 */
-.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--card) 96%,transparent);
-  backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
-.bottom-in{max-width:760px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:0 14px}
-.btn{flex:1;height:46px;border-radius:12px;background:var(--card2);font-size:15px;font-weight:600;color:var(--text);
+
+/* ===== 底部操作 ===== */
+.bottom{position:fixed;left:0;right:0;bottom:0;z-index:30;background:color-mix(in srgb,var(--card) 94%,transparent);
+  backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:10px 0 calc(10px + env(safe-area-inset-bottom))}
+.bottom-in{max-width:1000px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:0 16px}
+.btn{flex:1;height:46px;border-radius:13px;background:var(--card2);font-size:15px;font-weight:700;color:var(--text);
   display:flex;align-items:center;justify-content:center;gap:6px}
-.btn.primary{background:var(--primary);color:#fff}
+.btn.primary{background:linear-gradient(135deg,#5b53ef,#7b5cf0);color:#fff;box-shadow:0 10px 22px rgba(91,83,239,.24)}
 .btn.small{flex:0 0 46px;font-size:18px}
 .btn:disabled{opacity:.45}
-/* 弹层 */
-.mask{position:fixed;inset:0;background:rgba(12,18,30,.5);z-index:40;display:none}
+
+/* ===== 弹层 ===== */
+.mask{position:fixed;inset:0;background:rgba(14,16,30,.46);backdrop-filter:blur(2px);z-index:40;display:none}
 .mask.show{display:block}
-.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--card);border-radius:18px 18px 0 0;
-  max-height:80vh;transform:translateY(100%);transition:transform .25s ease;display:flex;flex-direction:column}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:var(--card);border-radius:24px 24px 0 0;
+  max-height:82vh;transform:translateY(100%);transition:transform .26s cubic-bezier(.3,.9,.4,1);display:flex;flex-direction:column;
+  box-shadow:0 -18px 50px rgba(20,24,60,.18)}
 .sheet.show{transform:none}
-.sheet-h{display:flex;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
-.sheet-h h3{margin:0;font-size:15.5px;flex:1}
-.grid{overflow:auto;padding:14px 16px 20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:9px}
-.gcell{height:40px;border-radius:10px;background:var(--card2);color:var(--sub);font-size:13.5px;display:flex;
-  align-items:center;justify-content:center;font-weight:600}
+.sheet-h{display:flex;align-items:center;padding:16px 18px 13px;border-bottom:1px solid var(--line)}
+.sheet-h h3{margin:0;font-size:15.5px;font-weight:800;flex:1}
+.grid{overflow:auto;padding:16px 18px 22px;display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:9px}
+.gcell{height:40px;border-radius:11px;background:var(--card2);color:var(--sub);font-size:13.5px;display:flex;
+  align-items:center;justify-content:center;font-weight:700}
 .gcell.ok{background:var(--green-soft);color:var(--green)}
 .gcell.no{background:var(--red-soft);color:var(--red)}
 .gcell.cur{outline:2px solid var(--primary);outline-offset:1px}
-.legend{display:flex;gap:16px;padding:0 16px 10px;color:var(--sub);font-size:12px;align-items:center}
+.legend{display:flex;gap:16px;padding:0 18px 10px;color:var(--sub);font-size:12px;align-items:center}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-2px}
-/* 结果 */
-.score-card{background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#fff;border-radius:18px;
-  padding:22px;text-align:center;box-shadow:0 10px 24px rgba(47,107,239,.28)}
-.score-card .num{font-size:44px;font-weight:800;line-height:1.1}
+
+/* ===== 结果 ===== */
+.score-card{background:linear-gradient(135deg,#5b53ef,#8b5cf6);color:#fff;border-radius:22px;
+  padding:24px;text-align:center;box-shadow:0 16px 36px rgba(91,83,239,.28)}
+.score-card .num{font-size:46px;font-weight:800;line-height:1.1;letter-spacing:-1.5px}
 .score-card .sub{opacity:.92;font-size:13px;margin-top:6px}
 .stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.stat{background:var(--card);border-radius:14px;padding:12px 6px;text-align:center;box-shadow:var(--shadow)}
-.stat b{display:block;font-size:18px}
+.stat{background:var(--card);border-radius:15px;padding:12px 6px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:18px;font-weight:800}
 .stat span{font-size:11.5px;color:var(--sub)}
-.list{margin-top:14px;background:var(--card);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
-.list-h{padding:13px 16px;font-weight:700;font-size:14.5px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+.list{margin-top:14px;background:var(--card);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+.list-h{padding:14px 16px;font-weight:800;font-size:14.5px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
 .wq{padding:12px 16px;border-bottom:1px solid var(--line);font-size:13.5px}
 .wq:last-child{border-bottom:none}
 .wq .t{color:var(--sub);font-size:11.5px;margin-bottom:3px}
-.wq .a{color:var(--green);font-weight:600}
+.wq .a{color:var(--green);font-weight:700}
 .wq .b{color:var(--red);text-decoration:line-through;margin-right:8px}
-.empty{text-align:center;color:var(--sub);padding:44px 0;font-size:13.5px}
-.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,10px);background:rgba(20,26,40,.92);
-  color:#fff;padding:9px 16px;border-radius:20px;font-size:13.5px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
+.empty{text-align:center;color:var(--sub);padding:46px 0;font-size:13.5px}
+.toast{position:fixed;left:50%;bottom:110px;transform:translate(-50%,10px);background:rgba(20,24,44,.94);
+  color:#fff;padding:9px 17px;border-radius:22px;font-size:13.5px;opacity:0;transition:.25s;z-index:60;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-/* 统计 */
-.seg{display:flex;background:var(--card2);border-radius:12px;padding:3px;margin-top:12px}
-.seg button{flex:1;height:34px;border-radius:9px;font-size:13.5px;color:var(--sub)}
-.seg button.on{background:var(--card);color:var(--text);font-weight:600;box-shadow:var(--shadow)}
+
+/* ===== 统计 ===== */
+.seg{display:flex;background:var(--card2);border-radius:13px;padding:3px;margin-top:12px}
+.seg button{flex:1;height:34px;border-radius:10px;font-size:13.5px;color:var(--sub);font-weight:600}
+.seg button.on{background:var(--card);color:var(--text);font-weight:700;box-shadow:var(--shadow)}
 .chart{margin-top:14px;padding:16px}
 .chart .bars{display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:8px}
 .chart .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px}
-.chart .bar2{width:100%;background:var(--primary-soft);border-radius:6px;position:relative;display:flex;align-items:flex-end}
-.chart .bar2 i{width:100%;background:var(--primary);border-radius:6px;display:block}
+.chart .bar2{width:100%;background:var(--primary-soft);border-radius:7px;position:relative;display:flex;align-items:flex-end}
+.chart .bar2 i{width:100%;background:linear-gradient(180deg,var(--primary-2),var(--primary));border-radius:7px;display:block}
 .chart .d{font-size:11px;color:var(--sub)}
 .chart .n{font-size:11px;color:var(--sub)}
 .row{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line)}
 .row:last-child{border-bottom:none}
-.row .l{flex:1;font-size:14.5px}
+.row .l{flex:1;font-size:14.5px;font-weight:600}
 .row .r{color:var(--sub);font-size:13px}
 .meta{font-size:12px;color:var(--sub)}
-/* 搜索 */
-.sinput{width:100%;height:46px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);
-  color:var(--text);padding:0 14px;font-size:15px;outline:none;margin-top:12px}
+
+/* ===== 搜索 ===== */
+.sinput{width:100%;height:46px;border-radius:15px;border:1.5px solid var(--line);background:var(--card);
+  color:var(--text);padding:0 15px;font-size:15px;outline:none;margin-top:12px}
+.sinput:focus{border-color:var(--primary)}
 .chips{display:flex;gap:8px;overflow:auto;padding:10px 0 2px;scrollbar-width:none}
 .chips::-webkit-scrollbar{display:none}
-.chip{white-space:nowrap;font-size:12.5px;padding:6px 12px;border-radius:20px;background:var(--card);color:var(--sub);border:1px solid var(--line)}
-.chip.on{background:var(--primary-soft);color:var(--primary);border-color:transparent;font-weight:600}
-.res{padding:12px 16px;border-bottom:1px solid var(--line);font-size:13.5px}
+.chip{white-space:nowrap;font-size:12.5px;padding:6px 13px;border-radius:20px;background:var(--card);
+  color:var(--sub);border:1px solid var(--line);font-weight:600}
+.chip.on{background:var(--primary-soft);color:var(--primary);border-color:transparent}
+.res{padding:13px 16px;border-bottom:1px solid var(--line);font-size:13.5px}
 .res .meta{font-size:11.5px;color:var(--sub);margin-bottom:3px}
-.hint{font-size:12.5px;color:var(--sub);padding:10px 2px 0}
+.hint{font-size:12.5px;color:var(--sub);padding:12px 4px 0;line-height:1.7}
 .badge{font-size:11px;color:#fff;background:var(--primary);border-radius:20px;padding:1px 7px}
-/* 合并豆包版优势：KPI / 总进度 / 统计环 / 分段条 / 答题卡星标 */
+
+/* ===== KPI / 进度 / 环形 ===== */
 .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-.kpi{background:var(--card);border-radius:13px;padding:10px 4px;text-align:center;box-shadow:var(--shadow)}
-.kpi b{display:block;font-size:17px;line-height:1.2}
+.kpi{background:var(--card);border-radius:14px;padding:11px 4px;text-align:center;box-shadow:var(--shadow)}
+.kpi b{display:block;font-size:17px;line-height:1.2;font-weight:800}
 .kpi span{font-size:11px;color:var(--sub)}
 .kpi.ok b{color:var(--green)} .kpi.bad b{color:var(--red)}
-.overall{margin-top:12px;padding:14px 16px}
+.overall{margin-top:12px;padding:15px 16px}
 .overall .oh{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--sub)}
 .overall .oh b{color:var(--text)}
-.overall .track{height:8px;background:var(--card2);border-radius:99px;overflow:hidden;margin-top:10px}
+.overall .track{height:8px;background:var(--bg2);border-radius:99px;overflow:hidden;margin-top:10px}
 .overall .track i{display:block;height:100%;background:linear-gradient(90deg,var(--primary-2),var(--primary));border-radius:99px;transition:width .3s}
 .qkpis{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}
-.qkpis div{background:var(--card);border-radius:10px;padding:6px 2px;text-align:center;font-size:11px;color:var(--sub)}
-.qkpis b{display:block;font-size:14px;color:var(--text)}
+.qkpis div{background:var(--card);border-radius:11px;padding:7px 2px;text-align:center;font-size:11px;color:var(--sub)}
+.qkpis b{display:block;font-size:14px;color:var(--text);font-weight:800}
 .qkpis .ok b{color:var(--green)} .qkpis .bad b{color:var(--red)}
 .donutwrap{display:flex;align-items:center;gap:16px;padding:16px}
 .donut{position:relative;width:124px;height:124px;flex:0 0 124px}
 .donut svg{transform:rotate(-90deg)}
 .donut .c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
-.donut .c b{font-size:22px;line-height:1.1}
+.donut .c b{font-size:22px;line-height:1.1;font-weight:800}
 .donut .c span{font-size:10.5px;color:var(--sub)}
 .donut .side{flex:1;display:flex;flex-direction:column;gap:7px;font-size:12.5px;color:var(--sub)}
 .donut .side div{display:flex;justify-content:space-between;gap:8px}
 .donut .side b{color:var(--text)}
-.unitbar{height:6px;background:var(--card2);border-radius:3px;overflow:hidden;margin-top:6px}
+.unitbar{height:5px;background:var(--bg2);border-radius:3px;overflow:hidden;margin-top:6px}
 .unitbar i{display:block;height:100%;border-radius:3px;background:var(--primary)}
 .unitbar i.mid{background:var(--amber)}
 .unitbar i.low{background:var(--red)}
 .gcell.mark{position:relative}
 .gcell.mark::after{content:"★";position:absolute;top:-3px;right:1px;font-size:9px;color:var(--amber)}
-/* 主观题模块 */
-.subj-item{background:var(--card);border-radius:14px;padding:13px 16px;margin:0 16px 10px;box-shadow:var(--shadow);cursor:pointer}
+
+/* ===== 主观题 ===== */
+.subj-item{background:var(--card);border-radius:16px;padding:14px 16px;margin:0 0 10px;box-shadow:var(--shadow);cursor:pointer}
 .subj-item.done{opacity:.62}
 .subj-item .sm{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--sub);margin-bottom:4px}
 .subj-item .sm b{color:var(--primary)}
-.subj-item .sq{font-size:14.5px;line-height:1.55;color:var(--text)}
+.subj-item .sq{font-size:14.5px;line-height:1.55;color:var(--text);font-weight:600}
 .subj-item .sb{font-size:11px;color:var(--sub);margin-top:6px}
-.subj-answer{background:var(--card2);border-radius:12px;padding:14px 16px;margin-top:14px;font-size:14px;line-height:1.7;color:var(--sub)}
+.subj-answer{background:var(--card2);border-radius:14px;padding:14px 16px;margin-top:14px;font-size:14px;line-height:1.7;color:var(--sub)}
 .subj-nav{display:flex;gap:10px;margin-top:16px}
-.subj-nav button{flex:1;height:42px;border:0;border-radius:12px;background:var(--card);color:var(--text);font-size:14px;font-weight:600;font-family:inherit;cursor:pointer;box-shadow:var(--shadow)}
-.subj-nav button.main{background:var(--primary);color:#fff}
+.subj-nav button{flex:1;height:44px;border:0;border-radius:13px;background:var(--card);color:var(--text);font-size:14px;
+  font-weight:700;font-family:inherit;cursor:pointer;box-shadow:var(--shadow)}
+.subj-nav button.main{background:linear-gradient(135deg,#5b53ef,#7b5cf0);color:#fff}
 .subj-group{margin-top:2px}
-.subj-group-h{display:flex;align-items:center;gap:8px;padding:12px 16px 6px}
-.subj-group-h h3{margin:0;font-size:14.5px;flex:1}
+.subj-group-h{display:flex;align-items:center;gap:8px;padding:14px 14px 6px}
+.subj-group-h h3{margin:0;font-size:14.5px;font-weight:800;flex:1}
 .subj-group-h span{font-size:11.5px;color:var(--sub)}
-@media(max-width:520px){.donutwrap{gap:10px;padding:14px}.donut{width:108px;height:108px;flex-basis:108px}.donut svg{width:108px;height:108px}}
+
+/* ===== 响应式 ===== */
+@media(max-width:720px){
+  .hero::before{width:126px;height:150px;right:-8px;bottom:-14px;opacity:.06}
+  .hero{border-radius:22px;padding:24px 20px 22px;margin-top:12px}
+  .hero-title{font-size:29px;letter-spacing:-.9px;margin:11px 0 9px}
+  .hero-sub{font-size:13px}
+  .hero-actions{margin-top:18px}
+  .btn-main,.btn-ghost{flex:1;height:46px;padding:0 14px;font-size:13.5px}
+  .stats-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .stat-card{padding:13px;border-radius:16px}
+  .stat-num{font-size:23px}
+  .brand-logo{width:40px;height:40px;flex-basis:40px;border-radius:13px}
+  .brand-logo svg{width:22px;height:22px}
+  .brand-txt b{font-size:15px}
+  .brand-txt span{font-size:10.5px}
+  .unit-bar{display:none}
+  .chart .bars{gap:6px}
+}
+@media(max-width:520px){
+  .donutwrap{gap:10px;padding:14px}
+  .donut{width:108px;height:108px;flex-basis:108px}
+  .donut svg{width:108px;height:108px}
+  .kpis{grid-template-columns:repeat(4,1fr);gap:6px}
+}
 </style>
 </head>
 <body>
 <div id="app">
-  <header class="top"><div class="top-in" id="topbar"></div></header>
+  <header class="site-head">
+    <div class="chrome">
+      <div class="brand">
+        <div class="brand-logo">
+          <svg viewBox="0 0 120 140" aria-hidden="true"><path d="M60 8c-10 0-16 5-24 5S20 8 14 16C6 26 10 44 16 58c5 12 8 26 10 40 2 13 6 26 13 26 8 0 8-18 10-32 2-13 4-22 11-22s9 9 11 22c2 14 2 32 10 32 7 0 11-13 13-26 2-14 5-28 10-40 6-14 10-32 2-42-6-8-14-3-22-3s-14-5-24-5z" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/></svg>
+        </div>
+        <div class="brand-txt">
+          <b>口腔解剖 · 刷题站</b>
+          <span>400 客观题 · 90 主观题 · 分段练习</span>
+        </div>
+      </div>
+      <button class="ghost-btn" id="headSearch" title="搜索题目">🔍</button>
+    </div>
+    <nav class="tabbar"><div class="tabbar-in" id="tabbar">
+      <button class="tab on" data-tab="home">题库</button>
+      <button class="tab" data-tab="wrong">错题</button>
+      <button class="tab" data-tab="stats">统计</button>
+      <button class="tab" data-tab="me">我的</button>
+    </div></nav>
+    <div class="top"><div class="top-in" id="topbar"></div></div>
+  </header>
   <main class="wrap" id="main"></main>
 </div>
-<nav class="tabbar"><div class="tabbar-in" id="tabbar">
-  <button class="tab on" data-tab="home"><span class="ic">📚</span>题库</button>
-  <button class="tab" data-tab="wrong"><span class="ic">📕</span>错题</button>
-  <button class="tab" data-tab="stats"><span class="ic">📊</span>统计</button>
-  <button class="tab" data-tab="me"><span class="ic">⚙️</span>我的</button>
-</div></nav>
 <div class="bottom" id="bottom" style="display:none"><div class="bottom-in" id="bottomIn"></div></div>
 <div class="mask" id="mask"></div>
 <div class="sheet" id="sheet"></div>
 <div class="toast" id="toast"></div>
-
 <script>
 const BANK = {"sets":[{"id":"u1","paper":"口腔解剖生理学","subject":"第 1 单元 · 题 1–100","questions":[{"n":1,"type":"single","stem":"牙体组织中唯一的软组织是( )","options":{"A":"牙髓","B":"牙周膜","C":"牙骨质","D":"牙釉质","E":"牙本质"},"answer":"A"},{"n":2,"type":"single","stem":"全身最坚硬的矿化组织是( )","options":{"A":"牙釉质","B":"牙本质","C":"牙骨质","D":"骨组织","E":"继发牙本质"},"answer":"A"},{"n":3,"type":"single","stem":"下颌第一磨牙近中根管为双管型或单双管型的比例约为( )","options":{"A":"40%","B":"60%","C":"87%","D":"95%","E":"30%"},"answer":"C"},{"n":4,"type":"single","stem":"下颌第一前磨牙牙合面最具特征性的结构是( )","options":{"A":"横嵴","B":"远中沟","C":"斜嵴","D":"中央窝","E":"近中舌沟"},"answer":"A"},{"n":5,"type":"single","stem":"上颌第一磨牙的斜嵴由( )","options":{"A":"近中颊尖三角嵴与近中舌尖三角嵴相连","B":"近中舌尖三角嵴与远中舌尖三角嵴相连","C":"远中颊尖三角嵴与近中舌尖三角嵴相连","D":"远中颊尖三角嵴与远中舌尖三角嵴相连","E":"近中颊尖三角嵴与远中舌尖三角嵴相连"},"answer":"C"},{"n":6,"type":"single","stem":"恒牙中最早萌出的牙是( )","options":{"A":"尖牙","B":"第一前磨牙","C":"第一磨牙","D":"侧切牙","E":"下颌中切牙"},"answer":"C"},{"n":7,"type":"single","stem":"前磨牙中体积最小的牙是( )","options":{"A":"下颌第二前磨牙","B":"上颌尖牙","C":"上颌第一前磨牙","D":"上颌第二前磨牙","E":"下颌第一前磨牙"},"answer":"E"},{"n":8,"type":"single","stem":"恒牙正常的数目(含第三磨牙)为( )","options":{"A":"34","B":"32","C":"30","D":"20","E":"28"},"answer":"B"},{"n":9,"type":"single","stem":"FDI 牙位记录法中\"46\"表示( )","options":{"A":"左上第一磨牙","B":"右下第一磨牙","C":"右上第一磨牙","D":"左下第一磨牙","E":"右下第二前磨牙"},"answer":"B"},{"n":10,"type":"single","stem":"牙釉质最厚的部位是( )","options":{"A":"牙颈部","B":"牙本质界处","C":"邻面","D":"窝沟底","E":"切缘及牙尖部"},"answer":"E"},{"n":11,"type":"single","stem":"下颌第二磨牙 C 形根管的发生率约为( )","options":{"A":"64%","B":"31%","C":"18%","D":"40%","E":"87%"},"answer":"B"},{"n":12,"type":"single","stem":"三尖型下颌第二前磨牙的牙合面发育沟呈( )","options":{"A":"H 形","B":"Y 形","C":"星形","D":"T 形","E":"U 形"},"answer":"B"},{"n":13,"type":"single","stem":"三条或三条以上发育沟汇合处的点状凹陷称( )","options":{"A":"窝","B":"沟","C":"裂隙","D":"点隙","E":"副沟"},"answer":"D"},{"n":14,"type":"single","stem":"牙冠舌面近颈部呈半月形隆起的结构是( )","options":{"A":"颈嵴","B":"轴嵴","C":"舌窝","D":"舌面隆突","E":"边缘嵴"},"answer":"D"},{"n":15,"type":"single","stem":"牙冠各轴面上最突出的部分称( )","options":{"A":"边缘嵴","B":"接触区","C":"牙尖","D":"轴嵴","E":"外形高点"},"answer":"E"},{"n":16,"type":"single","stem":"上颌中切牙近中切角近似直角,其远中切角( )","options":{"A":"圆钝","B":"锐角","C":"亦为直角","D":"呈弧形切迹","E":"缺失"},"answer":"A"},{"n":17,"type":"single","stem":"下颌中切牙最显著的形态特点是( )","options":{"A":"舌窝最深","B":"切缘有结节","C":"牙根分叉","D":"左右对称、近远中切角近似相等","E":"牙冠最大"},"answer":"D"},{"n":18,"type":"single","stem":"上颌侧切牙与中切牙相比,最突出的特点是( )","options":{"A":"牙冠宽大","B":"切缘平直","C":"舌窝深、远中切角更圆钝","D":"颈嵴不明显","E":"牙根扁宽"},"answer":"C"},{"n":19,"type":"single","stem":"上颌尖牙唇面轴嵴明显的功能意义是( )","options":{"A":"支持口角","B":"研磨食物","C":"撕裂食物","D":"引导下颌前伸","E":"保护牙周"},"answer":"A"},{"n":20,"type":"single","stem":"上颌第一前磨牙牙根通常为( )","options":{"A":"三根","B":"根分叉呈 C 形","C":"融合根","D":"双根(颊、舌各一)","E":"单根"},"answer":"D"},{"n":21,"type":"single","stem":"下颌第一前磨牙牙根的形态多为( )","options":{"A":"单根扁形","B":"根尖弯曲","C":"三根","D":"双根","E":"锥形细长"},"answer":"A"},{"n":22,"type":"single","stem":"上颌第一磨牙最小的牙尖是( )","options":{"A":"近中舌尖","B":"近中颊尖","C":"第五牙尖","D":"远中颊尖","E":"远中舌尖"},"answer":"E"},{"n":23,"type":"single","stem":"上颌第一磨牙最大的牙尖是( )","options":{"A":"近中颊尖","B":"第五牙尖","C":"远中舌尖","D":"远中颊尖","E":"近中舌尖"},"answer":"E"},{"n":24,"type":"single","stem":"下颌第一磨牙最大的牙尖是( )","options":{"A":"近中舌尖","B":"近中颊尖","C":"远中颊尖","D":"远中尖","E":"远中舌尖"},"answer":"B"},{"n":25,"type":"single","stem":"下颌第一磨牙特有的牙尖是( )","options":{"A":"远中舌尖","B":"远中尖","C":"远中颊尖","D":"近中舌尖","E":"近中颊尖"},"answer":"B"},{"n":26,"type":"single","stem":"上颌第一磨牙的牙根为( )","options":{"A":"单根","B":"三根(近颊、远颊、舌根)","C":"四根","D":"根融合","E":"双根"},"answer":"B"},{"n":27,"type":"single","stem":"下颌第一磨牙的牙根为( )","options":{"A":"四根","B":"单根","C":"近中根与远中根(扁宽)","D":"C 形融合根","E":"三根"},"answer":"C"},{"n":28,"type":"single","stem":"上颌第二磨牙与第一磨牙相比的特点是( )","options":{"A":"牙尖数为 3","B":"牙冠较小、远中舌尖小或缺失","C":"牙根融合为单根","D":"牙冠更大、斜嵴明显","E":"无近中舌尖"},"answer":"B"},{"n":29,"type":"single","stem":"第三磨牙最常见的形态特点是( )","options":{"A":"无髓腔","B":"牙根分叉度最大","C":"牙尖数为 3","D":"牙冠最大、牙根最长","E":"形态变异大、牙冠短小、根常融合"},"answer":"E"},{"n":30,"type":"single","stem":"乳牙与恒牙相比,牙冠的特点是( )","options":{"A":"色黄、体积大、无颈嵴","B":"色白、体积大、颈嵴不明显","C":"色白、体积小、颈嵴明显","D":"色偏黄、体积小、颈嵴明显","E":"色灰、体积小、无釉质"},"answer":"C"},{"n":31,"type":"single","stem":"乳磨牙牙根分叉大的生理意义是( )","options":{"A":"容纳其下方的恒牙胚","B":"减少根吸收","C":"便于脱落","D":"增加固位","E":"增强咀嚼力"},"answer":"A"},{"n":32,"type":"single","stem":"牙萌出的规律不包括( )","options":{"A":"下颌早于上颌","B":"终生持续萌出","C":"按一定顺序萌出","D":"左右对称萌出","E":"按一定时间萌出"},"answer":"B"},{"n":33,"type":"single","stem":"第一恒磨牙的萌出年龄约为( )","options":{"A":"5 岁","B":"9 岁","C":"7 岁","D":"4 岁","E":"6 岁"},"answer":"E"},{"n":34,"type":"single","stem":"乳牙列建牙合完成约在( )","options":{"A":"4 岁","B":"2 岁","C":"1 岁","D":"6 岁","E":"2.5 岁左右"},"answer":"E"},{"n":35,"type":"single","stem":"牙冠的轴面是指( )","options":{"A":"仅邻面","B":"牙合面与切嵴","C":"牙根表面","D":"仅唇颊面","E":"唇颊面、舌面与邻面"},"answer":"E"},{"n":36,"type":"single","stem":"邻面接触区随年龄增长的变化是( )","options":{"A":"完全消失","B":"位置不变","C":"逐渐缩窄成点","D":"因磨耗逐渐变宽成面","E":"向龈方移动"},"answer":"D"},{"n":37,"type":"single","stem":"多根牙与单根牙相比,其力学优势是( )","options":{"A":"抗垂直压力更强","B":"牙周膜面积更小","C":"更易脱位","D":"根管更少","E":"抗旋转与侧向力更强"},"answer":"E"},{"n":38,"type":"single","stem":"牙颈部釉质厚度的特点是( )","options":{"A":"无变化","B":"最厚","C":"与切缘相同","D":"最薄甚至缺如","E":"由牙骨质覆盖而增厚"},"answer":"D"},{"n":39,"type":"single","stem":"釉牙本质界呈( )","options":{"A":"扇形(波浪形)","B":"不规则网状","C":"环形","D":"直线形","E":"锯齿状垂直"},"answer":"A"},{"n":40,"type":"single","stem":"牙骨质的主要功能是( )","options":{"A":"感觉","B":"形成釉质","C":"承受咀嚼压力","D":"供牙周膜纤维附着并不断沉积","E":"营养牙髓"},"answer":"D"},{"n":41,"type":"single","stem":"牙髓腔的组成包括( )","options":{"A":"仅根管","B":"髓室与釉质","C":"髓室、根管与根尖孔","D":"根管与牙周膜","E":"仅髓室"},"answer":"C"},{"n":42,"type":"single","stem":"髓室高度随年龄增长的变化是( )","options":{"A":"先降后升","B":"与年龄无关","C":"不变","D":"逐渐降低(继发牙本质沉积)","E":"逐渐增高"},"answer":"D"},{"n":43,"type":"single","stem":"侧支根管的临床意义是( )","options":{"A":"形成旁路感染、影响根管治疗彻底性","B":"增强固位","C":"增加牙根强度","D":"营养牙周膜","E":"无临床意义"},"answer":"A"},{"n":44,"type":"single","stem":"根尖孔的位置特点是( )","options":{"A":"位置不固定于根尖区","B":"位于牙颈部","C":"恒位于根尖顶端","D":"常不在根尖端,多偏一侧","E":"位于根分叉处"},"answer":"D"},{"n":45,"type":"single","stem":"人类牙体演化的总趋势是( )","options":{"A":"牙数增多、牙冠增大","B":"牙根增多","C":"牙数减少、牙冠变小、第三磨牙退化","D":"髓腔增大","E":"釉质增厚"},"answer":"C"},{"n":46,"type":"single","stem":"上颌第一前磨牙牙合面形态的特点是( )","options":{"A":"无中央窝","B":"舌尖大于颊尖","C":"颊尖长大、舌尖小,牙合面呈卵圆形","D":"颊舌尖等大","E":"有三个牙尖"},"answer":"C"},{"n":47,"type":"single","stem":"下颌第二前磨牙牙合面发育沟的形态取决于( )","options":{"A":"牙根数目","B":"牙尖数目","C":"髓腔大小","D":"牙冠长度","E":"邻面接触区"},"answer":"B"},{"n":48,"type":"single","stem":"牙冠外形凸度的生理意义不包括( )","options":{"A":"保护牙龈","B":"分散牙合力至牙槽嵴","C":"增强自洁","D":"食物排溢","E":"便于牙体预备时无限制磨除"},"answer":"E"},{"n":49,"type":"single","stem":"覆盖(超牙合)的正常范围是( )","options":{"A":"≤4 mm","B":"≤3 mm","C":"≤5 mm","D":"≤7 mm","E":"≤2 mm"},"answer":"B"},{"n":50,"type":"single","stem":"安氏Ⅱ类错牙合的磨牙关系是( )","options":{"A":"无法确定","B":"中性偏近中关系","C":"中性关系","D":"远中关系","E":"近中关系"},"answer":"D"},{"n":51,"type":"single","stem":"小开口运动(张口 18~25 mm 以内)中髁突的运动性质是( )","options":{"A":"单纯滑动","B":"先滑动后转动","C":"转动兼滑动","D":"静止不动","E":"单纯转动(铰链运动)"},"answer":"E"},{"n":52,"type":"single","stem":"牙尖交错牙合时\"每个牙与对颌两牙相对应接触\"规律的例外牙是( )","options":{"A":"上颌尖牙和下颌尖牙","B":"上颌中切牙和下颌中切牙","C":"上颌第一磨牙和下颌第一磨牙","D":"上颌最后一个磨牙和下颌中切牙","E":"上颌侧切牙和下颌侧切牙"},"answer":"D"},{"n":53,"type":"single","stem":"颞下颌关节的功能区(负重区)是( )","options":{"A":"髁突后斜面与关节窝顶部","B":"关节盘中带与关节窝顶部","C":"髁突前斜面与关节结节后斜面","D":"双板区","E":"髁突横嵴与关节窝顶部"},"answer":"C"},{"n":54,"type":"single","stem":"颞下颌关节关节盘穿孔最好发的部位是( )","options":{"A":"前附着","B":"后带","C":"前带","D":"中间带","E":"双板区"},"answer":"B"},{"n":55,"type":"single","stem":"覆牙合是指上颌牙盖过下颌牙的( )","options":{"A":"冠根比例","B":"垂直距离","C":"水平距离","D":"近远中距离","E":"前后距离"},"answer":"B"},{"n":56,"type":"single","stem":"中性牙合(安氏Ⅰ类)的磨牙关系是( )","options":{"A":"上 6 近颊尖咬于下 6 颊沟远中","B":"上 6 远颊尖正对下 6 颊沟","C":"上 6 近颊尖正对下 6 颊面沟","D":"上 6 近舌尖正对下 6 中央窝","E":"上 6 近颊尖咬于下 6 颊沟近中"},"answer":"C"},{"n":57,"type":"single","stem":"从牙尖交错位开始的开口运动,其运动性质为( )","options":{"A":"双侧不对称运动","B":"滑动兼转动","C":"先滑动后转动","D":"单纯转动","E":"单纯滑动"},"answer":"B"},{"n":58,"type":"single","stem":"下颌姿势位时上下牙列间的息止牙合间隙约为( )","options":{"A":"2~4 mm","B":"0~1 mm","C":"6~8 mm","D":"8~10 mm","E":"5~7 mm"},"answer":"A"},{"n":59,"type":"single","stem":"大开口运动中髁突与颏部的运动距离之比约为( )","options":{"A":"1∶2","B":"1∶3","C":"1∶4","D":"1∶1","E":"1∶5"},"answer":"A"},{"n":60,"type":"single","stem":"有防止髁突向外侧脱位作用的韧带是( )","options":{"A":"颞下颌韧带","B":"蝶下颌韧带","C":"关节囊","D":"盘锤韧带","E":"茎突下颌韧带"},"answer":"A"},{"n":61,"type":"single","stem":"限制下颌过度前伸的韧带是( )","options":{"A":"茎突下颌韧带","B":"盘锤韧带","C":"颞下颌韧带","D":"翼下颌韧带","E":"蝶下颌韧带"},"answer":"A"},{"n":62,"type":"single","stem":"前牙覆牙合的正常范围是( )","options":{"A":"无正常范围","B":"0~1 mm","C":"8 mm 以上","D":"5~7 mm","E":"2~4 mm"},"answer":"E"},{"n":63,"type":"single","stem":"上前牙冠覆盖下前牙冠超过 2/3 者,深覆牙合分度为( )","options":{"A":"Ⅰ°","B":"无法分度","C":"正常","D":"Ⅱ°","E":"Ⅲ°"},"answer":"E"},{"n":64,"type":"single","stem":"切道斜度与覆盖的关系是( )","options":{"A":"无关","B":"等同","C":"正变","D":"反变","E":"先正后反"},"answer":"D"},{"n":65,"type":"single","stem":"髁道斜度是指( )","options":{"A":"关节结节的高度","B":"下颌支与下颌体的夹角","C":"髁突运动轨迹与牙合平面(或眶耳平面)的夹角","D":"髁突与关节盘的角度","E":"切牙切缘的倾斜度"},"answer":"C"},{"n":66,"type":"single","stem":"安氏Ⅲ类错牙合的磨牙关系是( )","options":{"A":"中性关系","B":"无法确定","C":"远中关系","D":"垂直关系","E":"近中关系"},"answer":"E"},{"n":67,"type":"single","stem":"安氏错牙合分类的主要依据是( )","options":{"A":"牙列拥挤程度","B":"第一磨牙的咬合关系","C":"下颌角大小","D":"面型","E":"前牙覆牙合覆盖"},"answer":"B"},{"n":68,"type":"single","stem":"牙尖交错位()的确定主要依据( )","options":{"A":"上下牙列达到最大面积、最广泛紧密的尖窝接触","B":"下颌后退 1 mm 的位置","C":"髁突在关节窝的最后位","D":"肌电静息位","E":"下颌姿势位"},"answer":"A"},{"n":69,"type":"single","stem":"后退接触位()时髁突的位置是( )","options":{"A":"最大前伸位","B":"关节结节前下方","C":"下颌姿势位","D":"关节窝顶","E":"关节窝生理最后位"},"answer":"E"},{"n":70,"type":"single","stem":"下颌姿势位()的定义是( )","options":{"A":"侧方位","B":"头直立、口腔无功能活动、升颌肌轻度紧张时下颌的位置","C":"牙尖交错时的位置","D":"前伸位","E":"最大开口位"},"answer":"B"},{"n":71,"type":"single","stem":"三个基本颌位中最稳定、最常用的是( )","options":{"A":"MPP","B":"ICP","C":"前伸位","D":"RCP","E":"最大开口位"},"answer":"B"},{"n":72,"type":"single","stem":"下颌运动的基本形式包括( )","options":{"A":"咀嚼与吞咽","B":"开闭口、前伸、侧方运动","C":"仅开闭口","D":"仅侧方","E":"仅前伸"},"answer":"B"},{"n":73,"type":"single","stem":"正常最大开口度约为( )","options":{"A":"20~25 mm","B":"30 mm","C":"50~55 mm","D":"37~45 mm","E":"60 mm 以上"},"answer":"D"},{"n":74,"type":"single","stem":"大开口过程中髁突的移动方向是( )","options":{"A":"向外","B":"向后上","C":"向前下","D":"不动","E":"垂直向下"},"answer":"C"},{"n":75,"type":"single","stem":"前伸运动时双侧髁突的运动是( )","options":{"A":"一侧动一侧不动","B":"仅转动","C":"对称地向前下方滑动","D":"向后上方","E":"向外侧"},"answer":"C"},{"n":76,"type":"single","stem":"侧方运动时非工作侧(平衡侧)髁突的运动是( )","options":{"A":"静止","B":"向前下内滑动","C":"向后","D":"向外上","E":"仅转动"},"answer":"B"},{"n":77,"type":"single","stem":"侧方运动时工作侧髁突的运动性质是( )","options":{"A":"向后上","B":"向外","C":"以转动为主","D":"完全静止","E":"以滑动为主"},"answer":"C"},{"n":78,"type":"single","stem":"颞下颌关节盘由前向后可分为( )","options":{"A":"上腔与下腔","B":"两层结构","C":"关节囊与韧带","D":"前中后三带","E":"前带、中间带、后带及双板区"},"answer":"E"},{"n":79,"type":"single","stem":"关节盘最薄的部位是( )","options":{"A":"后带","B":"双板区","C":"前带","D":"中间带","E":"前附着"},"answer":"D"},{"n":80,"type":"single","stem":"关节盘的生理功能不包括( )","options":{"A":"使关节面形态相适应","B":"分泌滑液","C":"缓冲压力","D":"分散负荷","E":"营养润滑关节"},"answer":"B"},{"n":81,"type":"single","stem":"颞下颌关节的功能面是( )","options":{"A":"双板区","B":"髁突前斜面与关节结节后斜面","C":"关节窝内侧壁","D":"髁突后斜面与关节窝顶","E":"关节结节顶"},"answer":"B"},{"n":82,"type":"single","stem":"颞下颌关节的韧带主要有( )","options":{"A":"无韧带","B":"一对","C":"三对(颞下颌、蝶下颌、茎突下颌)","D":"四对","E":"两对"},"answer":"C"},{"n":83,"type":"single","stem":"蝶下颌韧带的主要作用是( )","options":{"A":"防止髁突外侧脱位","B":"无作用","C":"悬挂下颌、防止张口过大","D":"限制前伸","E":"限制侧方"},"answer":"C"},{"n":84,"type":"single","stem":"关节盘穿孔最常见的扩展方向是( )","options":{"A":"环形扩展","B":"由前向后","C":"由内向外","D":"由后向前(自双板区向前)","E":"随机"},"answer":"D"},{"n":85,"type":"single","stem":"开口中期出现弹响、开口度正常,最符合( )","options":{"A":"可复性关节盘前移位","B":"关节盘穿孔","C":"咀嚼肌痉挛","D":"骨关节病","E":"不可复性盘前移位"},"answer":"A"},{"n":86,"type":"single","stem":"不可复性关节盘前移位的主要表现是( )","options":{"A":"关节区无痛","B":"开口中期弹响","C":"开口过大","D":"开口受限、被动开口不能增大","E":"弹响加重"},"answer":"D"},{"n":87,"type":"single","stem":"Spee 曲线是指( )","options":{"A":"前牙切道","B":"补偿曲线","C":"下颌牙列从尖牙到磨牙的纵牙合曲线(凹向上)","D":"上颌牙列的横牙合曲线","E":"上颌纵牙合曲线"},"answer":"C"},{"n":88,"type":"single","stem":"补偿曲线位于( )","options":{"A":"下颌","B":"横牙合曲线","C":"牙根","D":"前牙区","E":"上颌(纵牙合曲线,凸向下)"},"answer":"E"},{"n":89,"type":"single","stem":"Wilson 曲线是指( )","options":{"A":"上颌纵牙合曲线","B":"切道","C":"髁道","D":"横牙合曲线","E":"下颌纵牙合曲线"},"answer":"D"},{"n":90,"type":"single","stem":"牙合曲线的生理意义是( )","options":{"A":"保证前伸及侧方运动时的平衡接触","B":"增加咀嚼力","C":"便于排牙","D":"增加覆盖","E":"减少牙数"},"answer":"A"},{"n":91,"type":"single","stem":"尖牙保护牙合是指( )","options":{"A":"前牙全部接触","B":"全牙列均匀接触","C":"前伸时后牙接触","D":"双侧后牙同时接触","E":"侧方运动时仅工作侧尖牙接触、其余牙分离"},"answer":"E"},{"n":92,"type":"single","stem":"组牙功能牙合是指( )","options":{"A":"仅尖牙接触","B":"仅磨牙接触","C":"前牙接触","D":"非工作侧接触","E":"侧方运动时工作侧前磨牙与磨牙共同接触"},"answer":"E"},{"n":93,"type":"single","stem":"长期单侧咀嚼的主要危害不包括( )","options":{"A":"颞下颌关节负担失衡","B":"两侧咀嚼肌发育不对称","C":"牙合面磨耗不均","D":"面部不对称","E":"对侧牙结石减少"},"answer":"E"},{"n":94,"type":"single","stem":"早接触是指( )","options":{"A":"牙尖交错牙合时个别牙先于其他牙接触","B":"牙齿萌出过早","C":"磨耗过快","D":"邻面接触过紧","E":"咀嚼时的食物嵌塞"},"answer":"A"},{"n":95,"type":"single","stem":"前伸运动时后牙应( )","options":{"A":"无所谓","B":"部分接触","C":"保持接触","D":"交替接触","E":"完全分离"},"answer":"E"},{"n":96,"type":"single","stem":"牙尖交错牙合的正常标志不包括( )","options":{"A":"每牙与对颌两牙接触","B":"前牙覆牙合覆盖正常","C":"第一磨牙中性关系","D":"上下牙列中线一致","E":"所有后牙均有 2 mm 以上覆盖"},"answer":"E"},{"n":97,"type":"single","stem":"牙弓的形态可分为( )","options":{"A":"长方形、正方形","B":"圆形、三角形","C":"无分类","D":"方形、尖圆形、椭圆形","E":"抛物线形、直线形"},"answer":"D"},{"n":98,"type":"single","stem":"牙列拥挤的根本原因是( )","options":{"A":"磨耗","B":"骨量大于牙量","C":"龋病","D":"牙冠过大","E":"牙量大于骨量"},"answer":"E"},{"n":99,"type":"single","stem":"建牙合过程中维持牙列位置平衡的动力来自( )","options":{"A":"舌肌向外的推力与唇颊肌向内的压力平衡","B":"咀嚼肌","C":"重力","D":"牙周膜","E":"咬合力"},"answer":"A"},{"n":100,"type":"single","stem":"替牙期出现的\"灵长间隙\"位于( )","options":{"A":"上颌中切牙与侧切牙之间","B":"上颌侧切牙与尖牙之间(及下颌相应部位)","C":"中切牙之间","D":"尖牙与第一前磨牙之间","E":"第一、二磨牙之间"},"answer":"B"}]},{"id":"u2","paper":"口腔解剖生理学","subject":"第 2 单元 · 题 101–200","questions":[{"n":101,"type":"single","stem":"深覆盖Ⅲ°的判断标准是( )","options":{"A":">2 mm","B":">3 mm","C":">10 mm","D":">5 mm","E":">7 mm"},"answer":"E"},{"n":102,"type":"single","stem":"反牙合是指( )","options":{"A":"下颌牙位于上颌牙的唇颊侧","B":"牙列拥挤","C":"上颌牙盖过下颌牙过多","D":"上下切缘相对","E":"深覆牙合"},"answer":"A"},{"n":103,"type":"single","stem":"锁牙合是指( )","options":{"A":"对刃牙合","B":"上颌后牙舌面与下颌后牙颊面完全错开、无咬合接触","C":"深覆盖","D":"后牙反牙合","E":"前牙反牙合"},"answer":"B"},{"n":104,"type":"single","stem":"对刃牙合是指( )","options":{"A":"上下切牙切缘相对、覆牙合覆盖消失","B":"开牙合","C":"深覆牙合","D":"反牙合","E":"深覆盖"},"answer":"A"},{"n":105,"type":"single","stem":"重度磨耗对颌间垂直距离的影响是( )","options":{"A":"先增后减","B":"与磨耗无关","C":"减小","D":"增大","E":"不变"},"answer":"C"},{"n":106,"type":"single","stem":"全口咬合重建时最常参考的颌位是( )","options":{"A":"MPP","B":"最大开口位","C":"RCP(后退接触位)","D":"习惯性颌位","E":"前伸位"},"answer":"C"},{"n":107,"type":"single","stem":"下颌姿势位时升颌肌的肌电活动表现为( )","options":{"A":"轻度持续的紧张(姿势性张力)","B":"阵发性收缩","C":"强收缩","D":"完全静息","E":"与咬合无关"},"answer":"A"},{"n":108,"type":"single","stem":"关节窝容积与髁突体积的关系是( )","options":{"A":"无固定关系","B":"窝为髁突的 3 倍","C":"窝大于髁突","D":"窝小于髁突","E":"二者相等"},"answer":"C"},{"n":109,"type":"single","stem":"双板区富含血管神经的意义是( )","options":{"A":"分泌唾液","B":"稳固关节盘","C":"限制运动","D":"增强咀嚼力","E":"为关节提供营养润滑、也是疼痛的主要来源"},"answer":"E"},{"n":110,"type":"single","stem":"咀嚼周期中咬合接触期约占( )","options":{"A":"0.2 s","B":"0.05 s","C":"0.1 s","D":"0.5 s","E":"0.875 s"},"answer":"A"},{"n":111,"type":"single","stem":"牙尖交错牙合时前牙的接触特点是( )","options":{"A":"前牙承担主要咀嚼力","B":"前牙完全不接触","C":"上切牙舌面与下切牙切缘呈轻接触或 0.5 mm 间隙","D":"前牙仅尖牙接触","E":"前牙重接触"},"answer":"C"},{"n":112,"type":"single","stem":"颞下颌关节属于( )","options":{"A":"滑膜关节(双侧联动、可转动兼滑动)","B":"单纯铰链关节","C":"纤维连接","D":"软骨结合","E":"不动关节"},"answer":"A"},{"n":113,"type":"single","stem":"关节盘前移位最常见的诱因是( )","options":{"A":"细菌感染","B":"肿瘤","C":"遗传","D":"外伤骨折","E":"关节盘后附着松弛、翼外肌功能异常及咬合创伤"},"answer":"E"},{"n":114,"type":"single","stem":"咬合创伤是指( )","options":{"A":"牙髓炎","B":"异常牙合力造成的牙周组织损伤","C":"龋病","D":"磨耗","E":"正常的咀嚼压力"},"answer":"B"},{"n":115,"type":"single","stem":"前牙开牙合是指( )","options":{"A":"上下前牙垂直向无接触","B":"深覆盖","C":"对刃牙合","D":"深覆牙合","E":"反牙合"},"answer":"A"},{"n":116,"type":"single","stem":"牙尖交错牙合时下颌的位置称为( )","options":{"A":"后退接触位","B":"最大开口位","C":"下颌姿势位","D":"前伸位","E":"牙尖交错位"},"answer":"E"},{"n":117,"type":"single","stem":"关节盘各带中最厚的部位是( )","options":{"A":"中间带","B":"双板区","C":"前附着","D":"后带","E":"前带"},"answer":"D"},{"n":118,"type":"single","stem":"开口型偏斜的常见原因不包括( )","options":{"A":"单侧咀嚼肌痉挛","B":"一侧翼外肌功能不协调","C":"双侧关节结构完全对称","D":"髁突骨折","E":"单侧关节盘移位"},"answer":"C"},{"n":119,"type":"single","stem":"关节盘前后两端借什么结构附着固定( )","options":{"A":"关节囊滑膜","B":"关节盘前后附着及内外侧韧带样组织","C":"关节结节","D":"髁突横嵴","E":"双板区血管"},"answer":"B"},{"n":120,"type":"single","stem":"颞下颌关节的血液供应主要来自( )","options":{"A":"面动脉","B":"舌动脉","C":"颈内动脉","D":"枕动脉","E":"颞浅动脉与上颌动脉的分支"},"answer":"E"},{"n":121,"type":"single","stem":"一个咀嚼周期平均所需时间约为( )","options":{"A":"1.2 s","B":"1.5 s","C":"0.2 s","D":"0.5 s","E":"0.875 s"},"answer":"E"},{"n":122,"type":"single","stem":"牙合力(咀嚼压力)最大的牙是( )","options":{"A":"第二磨牙","B":"第一前磨牙","C":"第一磨牙","D":"尖牙","E":"第三磨牙"},"answer":"C"},{"n":123,"type":"single","stem":"按肌肉生理横截面积衡量,咀嚼肌力最大的咀嚼肌是( )","options":{"A":"颞肌","B":"翼内肌","C":"翼外肌","D":"咬肌","E":"二腹肌"},"answer":"D"},{"n":124,"type":"single","stem":"生理性磨耗是指( )","options":{"A":"咀嚼中牙面与牙面或食物摩擦造成的损耗","B":"龋病造成的硬组织破坏","C":"夜磨牙造成的硬组织损耗","D":"酸性物质造成的硬组织丧失","E":"牙面与外物机械摩擦造成的损耗"},"answer":"A"},{"n":125,"type":"single","stem":"对牙合的稳定及牙齿自洁作用最有利的咀嚼类型是( )","options":{"A":"以单侧咀嚼为主","B":"双侧交替咀嚼","C":"双侧同时咀嚼","D":"前伸咀嚼","E":"单侧咀嚼"},"answer":"B"},{"n":126,"type":"single","stem":"一般的咀嚼速度约为( )","options":{"A":"60~70 次/min","B":"40~50 次/min","C":"70~80 次/min","D":"120 次/min 以上","E":"100~110 次/min"},"answer":"C"},{"n":127,"type":"single","stem":"每人每天吞咽的次数约为( )","options":{"A":"2400 次","B":"3600 次","C":"4800 次","D":"600 次","E":"1200 次"},"answer":"D"},{"n":128,"type":"single","stem":"下列不属于磨耗生理意义的是( )","options":{"A":"消除建牙合初期的早接触","B":"保持根冠比例协调","C":"增加牙尖高度、提高切割效率","D":"增加牙周组织的侧向负荷","E":"使牙合力线与牙长轴趋于平行、减少侧向力"},"answer":"C"},{"n":129,"type":"single","stem":"咀嚼运动的主要功能不包括( )","options":{"A":"气体交换","B":"粉碎食物","C":"促进消化液分泌","D":"辅助言语发音","E":"促进颌骨发育"},"answer":"A"},{"n":130,"type":"single","stem":"咀嚼力与牙合力的区别是( )","options":{"A":"咀嚼力小于牙合力","B":"咀嚼力为咀嚼肌所能发出的最大力,牙合力为实际咀嚼时牙承受的力","C":"牙合力与肌肉无关","D":"咀嚼力仅指前牙","E":"二者相同"},"answer":"B"},{"n":131,"type":"single","stem":"咀嚼效率的定义是( )","options":{"A":"食物在口腔停留时间","B":"咀嚼肌收缩力","C":"牙齿磨耗程度","D":"单位时间咀嚼次数","E":"机体在一定时间内对定量食物嚼细的程度"},"answer":"E"},{"n":132,"type":"single","stem":"正常人唾液的日分泌量约为( )","options":{"A":"5000 ml","B":"500 ml","C":"1000~1500 ml","D":"100~200 ml","E":"3000 ml"},"answer":"C"},{"n":133,"type":"single","stem":"唾液的功能不包括( )","options":{"A":"抗菌与免疫","B":"形成获得性膜","C":"湿润溶解食物","D":"分泌胃蛋白酶","E":"含淀粉酶初步消化"},"answer":"D"},{"n":134,"type":"single","stem":"唾液 pH 值约为( )","options":{"A":"4.0~5.0","B":"8.0 以上","C":"6.0~7.0","D":"6.75~7.05","E":"5.0~6.0"},"answer":"D"},{"n":135,"type":"single","stem":"味觉感受器主要分布于( )","options":{"A":"舌背黏膜的味蕾","B":"硬腭","C":"颊黏膜","D":"牙龈","E":"牙本质"},"answer":"A"},{"n":136,"type":"single","stem":"吞咽过程可分为( )","options":{"A":"四期","B":"三期(口腔期、咽期、食管期)","C":"五期","D":"不分期","E":"两期"},"answer":"B"},{"n":137,"type":"single","stem":"吞咽时防止食物进入鼻腔的结构运动是( )","options":{"A":"舌根后缩","B":"声门开放","C":"软腭上提封闭鼻咽","D":"咽缩肌舒张","E":"会厌下降"},"answer":"C"},{"n":138,"type":"single","stem":"吞咽时防止误吸的关键动作是( )","options":{"A":"喉上提、会厌下降封闭喉口","B":"咽鼓管开放","C":"舌前伸","D":"牙关紧闭","E":"软腭上提"},"answer":"A"},{"n":139,"type":"single","stem":"口腔在言语功能中的作用是( )","options":{"A":"听觉","B":"呼吸","C":"构音(共鸣与调音)","D":"味觉","E":"发声"},"answer":"C"},{"n":140,"type":"single","stem":"吸吮功能的解剖基础主要是( )","options":{"A":"唾液多","B":"牙列完整","C":"舌系带短","D":"咀嚼肌强壮","E":"口腔负压的形成(唇、颊、舌、腭的封闭)"},"answer":"E"},{"n":141,"type":"single","stem":"磨损与磨耗的根本区别是( )","options":{"A":"程度不同","B":"部位不同","C":"磨损无临床意义","D":"磨损只发生于前牙","E":"磨损由外物机械摩擦引起,磨耗由牙面间或牙与食物摩擦引起"},"answer":"E"},{"n":142,"type":"single","stem":"食物性状对咀嚼的影响表现为( )","options":{"A":"无影响","B":"与食物无关,仅与牙有关","C":"软食咀嚼次数更多","D":"纤维性食物咀嚼力最小","E":"食物越硬、越粗糙,咀嚼周期越长、牙合力越大"},"answer":"E"},{"n":143,"type":"single","stem":"咀嚼功能对颌骨发育的影响是( )","options":{"A":"无影响","B":"功能性刺激促进颌骨发育,废用则发育不足","C":"咀嚼力越大颌骨越小","D":"仅影响牙体","E":"仅影响牙列"},"answer":"B"},{"n":144,"type":"single","stem":"咀嚼中舌的主要作用是( )","options":{"A":"研磨食物","B":"固定下颌","C":"撕裂食物","D":"搅拌食物、辨别食块并协助形成食团","E":"分泌唾液"},"answer":"D"},{"n":145,"type":"single","stem":"面神经出颅的部位是( )","options":{"A":"破裂孔","B":"茎乳孔","C":"圆孔","D":"内耳门","E":"卵圆孔"},"answer":"B"},{"n":146,"type":"single","stem":"腮腺管开口于( )","options":{"A":"舌下阜","B":"上颌第一磨牙颊侧黏膜","C":"下颌第一磨牙颊侧黏膜","D":"下颌第二磨牙颊侧黏膜","E":"上颌第二磨牙颊侧黏膜的腮腺乳头"},"answer":"E"},{"n":147,"type":"single","stem":"面神经管段发出的第一个分支是( )","options":{"A":"鼓索","B":"岩大神经","C":"岩小神经","D":"镫骨肌神经","E":"耳后神经"},"answer":"B"},{"n":148,"type":"single","stem":"下颌神经出颅的部位是( )","options":{"A":"卵圆孔","B":"棘孔","C":"破裂孔","D":"茎乳孔","E":"圆孔"},"answer":"A"},{"n":149,"type":"single","stem":"支配腮腺分泌的副交感节前纤维起自( )","options":{"A":"下泌涎核","B":"睫状神经节","C":"上泌涎核","D":"孤束核","E":"疑核"},"answer":"A"},{"n":150,"type":"single","stem":"鼓索自面神经干发出后并入的神经是( )","options":{"A":"下牙槽神经","B":"舌咽神经","C":"舌下神经","D":"舌神经","E":"耳颞神经"},"answer":"D"},{"n":151,"type":"single","stem":"下颌下三角的境界不包括( )","options":{"A":"下颌骨下缘","B":"二腹肌后腹","C":"胸锁乳突肌","D":"二腹肌前腹","E":"舌骨"},"answer":"C"},{"n":152,"type":"single","stem":"面神经颅外段在腮腺内分为五支,不包括( )","options":{"A":"颊支","B":"眶下支","C":"颧支","D":"颞支","E":"下颌缘支"},"answer":"B"},{"n":153,"type":"single","stem":"面神经颞支走行的解剖标志是( )","options":{"A":"颏孔","B":"下颌后静脉","C":"髁突浅面、耳屏前 10~15 mm","D":"腮腺管","E":"面动脉"},"answer":"C"},{"n":154,"type":"single","stem":"面神经颧支主要支配( )","options":{"A":"降口角肌","B":"口轮匝肌","C":"额肌","D":"眼轮匝肌","E":"颈阔肌"},"answer":"D"},{"n":155,"type":"single","stem":"面神经颊支走行的解剖标志是( )","options":{"A":"颞浅动脉","B":"耳大神经","C":"下颌骨下缘","D":"腮腺管上下 10 mm 范围内","E":"面静脉"},"answer":"D"},{"n":156,"type":"single","stem":"寻找面神经下颌缘支的重要标志是( )","options":{"A":"耳大神经","B":"面动脉","C":"下颌后静脉","D":"咬肌前缘","E":"腮腺管"},"answer":"C"},{"n":157,"type":"single","stem":"面神经颈支支配的肌肉是( )","options":{"A":"斜方肌","B":"肩胛舌骨肌","C":"二腹肌后腹","D":"颈阔肌","E":"胸锁乳突肌"},"answer":"D"},{"n":158,"type":"single","stem":"面神经管段三个分支由近及远的顺序是( )","options":{"A":"鼓索—镫骨肌神经—岩大神经","B":"镫骨肌神经—岩大神经—鼓索","C":"岩大神经—鼓索—镫骨肌神经","D":"岩大神经—镫骨肌神经—鼓索","E":"鼓索—岩大神经—镫骨肌神经"},"answer":"D"},{"n":159,"type":"single","stem":"鼓索损伤后的典型表现是( )","options":{"A":"听力下降","B":"同侧额纹消失","C":"眼睑不能闭合","D":"舌前 2/3 味觉丧失、下颌下腺与舌下腺分泌减少","E":"口角下垂"},"answer":"D"},{"n":160,"type":"single","stem":"岩大神经损伤后可出现的表现是( )","options":{"A":"泪腺分泌减少","B":"口角歪斜","C":"味觉丧失","D":"舌肌萎缩","E":"听力下降"},"answer":"A"},{"n":161,"type":"single","stem":"面神经出茎乳孔后主干长度约为( )","options":{"A":"0.5 cm","B":"2 cm","C":"5 cm","D":"8 cm","E":"10 cm"},"answer":"B"},{"n":162,"type":"single","stem":"三叉神经的三大分支是( )","options":{"A":"眼神经、滑车神经、外展神经","B":"眼神经、上颌神经、下颌神经","C":"面神经、舌咽神经、迷走神经","D":"颊神经、舌神经、下牙槽神经","E":"上颌神经、下颌神经、舌神经"},"answer":"B"},{"n":163,"type":"single","stem":"上颌神经出颅的孔是( )","options":{"A":"眶上裂","B":"卵圆孔","C":"棘孔","D":"茎乳孔","E":"圆孔"},"answer":"E"},{"n":164,"type":"single","stem":"下颌神经中支配咀嚼肌的分支是( )","options":{"A":"颊神经","B":"咀嚼肌神经","C":"下牙槽神经","D":"舌神经","E":"耳颞神经"},"answer":"B"},{"n":165,"type":"single","stem":"舌神经分布于( )","options":{"A":"舌后 1/3 味觉","B":"舌肌运动","C":"舌前 2/3 的一般感觉","D":"舌根感觉","E":"舌下腺分泌"},"answer":"C"},{"n":166,"type":"single","stem":"下牙槽神经的终支是( )","options":{"A":"颊神经","B":"颏神经","C":"眶下神经","D":"舌神经","E":"耳颞神经"},"answer":"B"},{"n":167,"type":"single","stem":"颏孔通常位于( )","options":{"A":"下颌第一前磨牙下方","B":"下颌支前缘","C":"下颌中切牙下方","D":"下颌第二前磨牙下方(或两前磨牙之间)","E":"下颌角处"},"answer":"D"},{"n":168,"type":"single","stem":"眶下孔位于( )","options":{"A":"眶下缘中点下方约 1 cm","B":"鼻骨下缘","C":"上颌第一磨牙根尖处","D":"颧弓下方","E":"眶上缘"},"answer":"A"},{"n":169,"type":"single","stem":"面动脉的走行特点是( )","options":{"A":"不经面部","B":"起自颈内动脉","C":"终止于耳前","D":"经下颌下腺深面绕下颌骨下缘至面部","E":"经咬肌深面"},"answer":"D"},{"n":170,"type":"single","stem":"面静脉的解剖特点是( )","options":{"A":"无静脉瓣,可经内眦静脉与海绵窦相通","B":"仅汇入颈内静脉","C":"不与翼静脉丛交通","D":"有丰富静脉瓣","E":"与动脉无伴行"},"answer":"A"},{"n":171,"type":"single","stem":"下颌后静脉由哪两条静脉汇合而成( )","options":{"A":"翼静脉丛与面静脉","B":"面静脉与颞浅静脉","C":"面静脉与耳后静脉","D":"颞浅静脉与上颌静脉","E":"颈内与颈外静脉"},"answer":"D"},{"n":172,"type":"single","stem":"颈外动脉的分支不包括( )","options":{"A":"面动脉","B":"甲状腺上动脉","C":"椎动脉","D":"上颌动脉","E":"舌动脉"},"answer":"C"},{"n":173,"type":"single","stem":"腮腺的位置是( )","options":{"A":"外耳道前下方、下颌后窝内","B":"咽旁间隙内","C":"下颌下三角内","D":"颏下区","E":"舌下区"},"answer":"A"},{"n":174,"type":"single","stem":"腮腺鞘的结构特点是( )","options":{"A":"浅面薄弱、深面致密","B":"无筋膜包绕","C":"全为疏松结缔组织","D":"浅深面均致密完整","E":"浅面致密、深面薄弱不完整"},"answer":"E"},{"n":175,"type":"single","stem":"腮腺深叶脓肿最易蔓延至( )","options":{"A":"颏下间隙","B":"颞间隙","C":"眶下间隙","D":"舌下间隙","E":"咽旁间隙"},"answer":"E"},{"n":176,"type":"single","stem":"下颌下腺位于( )","options":{"A":"颈动脉三角内","B":"舌下区","C":"下颌下三角内","D":"颏下三角内","E":"腮腺内"},"answer":"C"},{"n":177,"type":"single","stem":"下颌下腺导管开口于( )","options":{"A":"腮腺乳头","B":"磨牙后区","C":"舌下襞","D":"舌下阜","E":"舌系带"},"answer":"D"},{"n":178,"type":"single","stem":"舌下腺的小导管开口于( )","options":{"A":"舌下襞","B":"舌下阜","C":"舌盲孔","D":"舌根","E":"腮腺乳头"},"answer":"A"},{"n":179,"type":"single","stem":"舌后 1/3 的一般感觉与味觉由哪条神经支配( )","options":{"A":"舌下神经","B":"下颌神经","C":"面神经","D":"舌神经","E":"舌咽神经"},"answer":"E"},{"n":180,"type":"single","stem":"支配舌肌运动的神经是( )","options":{"A":"舌下神经","B":"下颌神经","C":"舌咽神经","D":"舌神经","E":"迷走神经"},"answer":"A"},{"n":181,"type":"single","stem":"舌乳头中不含味蕾的是( )","options":{"A":"丝状乳头","B":"所有乳头均含味蕾","C":"叶状乳头","D":"菌状乳头","E":"轮廓乳头"},"answer":"A"},{"n":182,"type":"single","stem":"咀嚼肌包括( )","options":{"A":"咬肌、颞肌、颊肌、翼外肌","B":"颊肌、咬肌、颞肌、翼内肌","C":"咬肌、颞肌、翼内肌、翼外肌","D":"咬肌、颞肌、二腹肌、下颌舌骨肌","E":"翼内肌、翼外肌、二腹肌、颏舌骨肌"},"answer":"C"},{"n":183,"type":"single","stem":"翼外肌的主要功能是( )","options":{"A":"后退下颌","B":"提下颌","C":"上提舌骨","D":"关闭口腔","E":"降下颌、使下颌前伸与侧方运动"},"answer":"E"},{"n":184,"type":"single","stem":"咬肌的起点是( )","options":{"A":"下颌角","B":"翼突外侧板","C":"下颌支前缘","D":"颞窝","E":"颧弓下缘与内面"},"answer":"E"},{"n":185,"type":"single","stem":"颞肌的止点是( )","options":{"A":"下颌体","B":"冠突(下颌骨喙突)","C":"髁突","D":"下颌角","E":"颏部"},"answer":"B"},{"n":186,"type":"single","stem":"上颌骨的突起不包括( )","options":{"A":"牙槽突","B":"茎突","C":"额突","D":"颧突","E":"腭突"},"answer":"B"},{"n":187,"type":"single","stem":"下颌骨的组成是( )","options":{"A":"下颌支与髁突","B":"颏部与下颌管","C":"下颌角与冠突","D":"下颌体与牙槽突","E":"下颌体与下颌支"},"answer":"E"},{"n":188,"type":"single","stem":"下颌孔位于( )","options":{"A":"下颌体外面","B":"下颌支内面中央稍偏后上","C":"冠突根部","D":"下颌支外侧面","E":"下颌角处"},"answer":"B"},{"n":189,"type":"single","stem":"下颌管的走行是( )","options":{"A":"自下颌孔向前下经骨质至颏孔","B":"自颏孔向后上至下颌孔","C":"沿下颌下缘表面","D":"在下颌支外侧","E":"经下颌角后方"},"answer":"A"},{"n":190,"type":"single","stem":"下颌角是( )","options":{"A":"颏部中点","B":"冠突与髁突之间","C":"下颌体与牙槽突相交处","D":"下颌孔所在处","E":"下颌体下缘与下颌支后缘相交处"},"answer":"E"},{"n":191,"type":"single","stem":"冠突与髁突之间的凹陷是( )","options":{"A":"颏孔","B":"翼颌间隙","C":"下颌孔","D":"下颌切迹(乙状切迹)","E":"下颌管"},"answer":"D"},{"n":192,"type":"single","stem":"上颌骨的三对支柱是( )","options":{"A":"尖牙、磨牙、切牙支柱","B":"鼻突、颧突、腭突","C":"尖牙支柱、颧突支柱、翼突支柱","D":"额突、颧突、牙槽突","E":"内侧、外侧、中间支柱"},"answer":"C"},{"n":193,"type":"single","stem":"腭大孔通常位于( )","options":{"A":"硬腭前部","B":"上颌第三磨牙腭侧、腭中缝与外缘之间","C":"上颌中切牙后方","D":"软腭内","E":"上颌第一磨牙颊侧"},"answer":"B"},{"n":194,"type":"single","stem":"切牙孔位于( )","options":{"A":"上颌侧切牙舌侧","B":"软腭","C":"上颌尖牙腭侧","D":"硬腭后缘","E":"上颌中切牙后方腭中缝前端"},"answer":"E"},{"n":195,"type":"single","stem":"颈动脉三角的境界是( )","options":{"A":"下颌支与翼内肌","B":"胸锁乳突肌、斜方肌、锁骨","C":"下颌骨下缘、二腹肌前后腹","D":"胸锁乳突肌前缘、二腹肌后腹、肩胛舌骨肌上腹","E":"二腹肌前后腹与舌骨"},"answer":"D"},{"n":196,"type":"single","stem":"咽旁间隙位于( )","options":{"A":"翼内肌与咽侧壁之间","B":"舌下区","C":"下颌下腺周围","D":"下颌支与翼内肌之间","E":"腮腺浅面"},"answer":"A"},{"n":197,"type":"single","stem":"翼颌间隙位于( )","options":{"A":"下颌支内侧面与翼内肌外侧面之间","B":"腮腺内","C":"颞肌深面","D":"翼内肌与咽侧壁之间","E":"下颌下腺周围"},"answer":"A"},{"n":198,"type":"single","stem":"面部\"危险三角\"的解剖学基础是( )","options":{"A":"面神经表浅","B":"面静脉无瓣膜且与海绵窦相通","C":"皮肤薄","D":"面部淋巴丰富","E":"面动脉压力高"},"answer":"B"},{"n":199,"type":"single","stem":"腮腺导管在面部的走行标志是( )","options":{"A":"颧弓下方约一横指、咬肌表面前行","B":"耳屏前方","C":"沿鼻唇沟","D":"颧弓上方","E":"下颌骨下缘上方"},"answer":"A"},{"n":200,"type":"single","stem":"颈内动脉与颈外动脉的鉴别标志是( )","options":{"A":"二者无区别","B":"颈内动脉有面动脉分支","C":"颈内动脉在颈部无分支","D":"颈内动脉更粗","E":"颈外动脉位置更深"},"answer":"C"}]},{"id":"u3","paper":"口腔解剖生理学","subject":"第 3 单元 · 题 201–300","questions":[{"n":201,"type":"single","stem":"男性 38 岁,46 急性牙髓炎行根管治疗,开髓后仅找到近中 1 个、远中 1 个根管口。最可能遗漏的根管是( )","options":{"A":"近中颊侧根管","B":"近中舌侧根管","C":"远中舌侧根管","D":"近中副根管","E":"远中副根管"},"answer":"B"},{"n":202,"type":"single","stem":"女性 22 岁,44 窝沟龋好发且需重点封闭的部位是( )","options":{"A":"远中沟","B":"中央窝","C":"颊沟","D":"近中窝","E":"远中窝"},"answer":"D"},{"n":203,"type":"single","stem":"磨牙牙合面深龋备洞时最易意外露髓的髓角是( )","options":{"A":"近舌髓角","B":"颊侧髓角","C":"远颊髓角","D":"远中髓角","E":"近颊髓角"},"answer":"E"},{"n":204,"type":"single","stem":"男孩 12 岁,下 5 牙合面中央细小圆锥状突起,咀嚼时易折断致牙髓感染,应考虑( )","options":{"A":"畸形舌侧尖","B":"斜嵴","C":"横嵴","D":"畸形中央尖","E":"中央窝"},"answer":"D"},{"n":205,"type":"single","stem":"女性 45 岁,26 深龋行根管治疗,X 线示近颊根影像重叠。为提高成功率最应重点探查的根管是( )","options":{"A":"近中颊侧第二根管(MB2)","B":"腭根管","C":"远中副根管","D":"远中颊根管","E":"根尖分歧"},"answer":"A"},{"n":206,"type":"single","stem":"男性 32 岁,36 大面积缺损拟行全冠修复,牙体预备时最应注意避免损伤的结构是( )","options":{"A":"髓角","B":"根分叉","C":"牙颈部釉质","D":"釉牙骨质界","E":"牙槽嵴"},"answer":"A"},{"n":207,"type":"single","stem":"男孩 7 岁,16 完全萌出、窝沟深且探针可卡住,最应采取的预防措施是( )","options":{"A":"窝沟封闭","B":"拔除","C":"定期观察","D":"预防性充填","E":"含氟牙膏"},"answer":"A"},{"n":208,"type":"single","stem":"男性 28 岁,48 水平阻生,拔除时根折最常见的原因是( )","options":{"A":"牙根细小、融合并弯曲","B":"麻醉不充分","C":"牙冠过大","D":"骨密度低","E":"牙龈炎症"},"answer":"A"},{"n":209,"type":"single","stem":"男孩 10 岁,上颌中切牙外伤冠折露髓,最可能露髓的部位是( )","options":{"A":"近中切角","B":"髓角(接近切缘处)","C":"切缘中部","D":"牙颈部","E":"舌面隆突"},"answer":"B"},{"n":210,"type":"single","stem":"女性 25 岁,14 颊侧根尖区反复肿胀,X 线见颊、舌双根影像重叠。最可能的原因是( )","options":{"A":"牙周脓肿","B":"牙槽脓肿","C":"根尖囊肿","D":"颊根遗漏","E":"遗漏舌根未处理"},"answer":"E"},{"n":211,"type":"single","stem":"男性 30 岁,下前牙拥挤,最根本的解剖学原因是( )","options":{"A":"牙根过短","B":"牙量大于骨量","C":"舌体过大","D":"牙冠过大","E":"磨耗过度"},"answer":"B"},{"n":212,"type":"single","stem":"男性 40 岁,全口牙颈部楔状缺损,其解剖学基础是( )","options":{"A":"颈部无牙周膜","B":"颈部髓腔最大","C":"颈部釉质最薄且为釉牙骨质界薄弱区","D":"颈部牙骨质缺失","E":"牙颈部牙本质最厚"},"answer":"C"},{"n":213,"type":"single","stem":"女性 55 岁,全口牙冠变短、髓腔影像变小,最主要的原因是( )","options":{"A":"牙骨质吸收","B":"牙釉质增生","C":"牙周萎缩","D":"牙髓坏死","E":"继发牙本质沉积"},"answer":"E"},{"n":214,"type":"single","stem":"男孩 6 岁,第一恒磨牙萌出,家长误认为乳牙不予保护。该牙的解剖学特点是( )","options":{"A":"为乳牙列一部分","B":"将被恒牙替换","C":"6 岁后可自行脱落","D":"不替换任何乳牙,将终身使用","E":"无咀嚼功能"},"answer":"D"},{"n":215,"type":"single","stem":"女性 35 岁,36 根管治疗后仍有咬合痛,X 线示远中根尖区透射影。最可能的原因是( )","options":{"A":"牙冠折裂","B":"牙周袋","C":"咬合过紧","D":"牙龈炎","E":"远中副根管或第二根管遗漏"},"answer":"E"},{"n":216,"type":"single","stem":"男性 50 岁,26 缺失拟种植,CBCT 示上颌窦底低平。与该解剖关系最相关的是( )","options":{"A":"上颌窦底高于眶下缘","B":"上颌磨牙根尖邻近上颌窦底","C":"上颌窦壁无黏膜","D":"上颌窦与鼻腔不通","E":"上颌窦位于牙根唇侧"},"answer":"B"},{"n":217,"type":"single","stem":"女性 22 岁,上前牙间隙 2 mm,最可能的解剖学原因是( )","options":{"A":"上颌侧切牙先天缺失或牙量偏小","B":"舌体过大","C":"唇系带附着过低","D":"上颌中切牙过大","E":"牙槽骨增生"},"answer":"A"},{"n":218,"type":"single","stem":"男性 38 岁,27 根管治疗时器械难以进入,最可能的原因是( )","options":{"A":"髓角过低","B":"牙根分叉度大","C":"髓室过大","D":"牙冠短小、根管细弯并常融合","E":"根尖敞开"},"answer":"D"},{"n":219,"type":"single","stem":"女性 60 岁,46 牙龈退缩后出现根分叉病变,其解剖学基础是( )","options":{"A":"根分叉位于根尖 1/3","B":"牙根融合","C":"无根分叉","D":"下 6 为单根","E":"下 6 为近远中双根、根分叉距釉牙骨质界近"},"answer":"E"},{"n":220,"type":"single","stem":"男性 16 岁,47 根管治疗,CBCT 示 C 形根管。冲洗与充填时最应注意的是( )","options":{"A":"牙根长度","B":"髓室底厚度","C":"根尖孔大小","D":"牙冠高度","E":"峡区(根管间交通)的清理与封闭"},"answer":"E"},{"n":221,"type":"single","stem":"男孩 9 岁,上颌中切牙已萌出但间隙不足,最应检查的解剖因素是( )","options":{"A":"釉质厚度","B":"磨牙关系","C":"下颌骨长度","D":"多生牙与上唇系带附着","E":"牙根长度"},"answer":"D"},{"n":222,"type":"single","stem":"女性 42 岁,全口牙遇冷酸痛,检查见牙龈退缩、牙颈部暴露。酸痛的主要解剖学基础是( )","options":{"A":"牙本质小管开放至牙髓","B":"牙周膜炎症","C":"牙骨质增生","D":"釉质过厚","E":"髓腔过大"},"answer":"A"},{"n":223,"type":"single","stem":"男性 33 岁,拔除 44 时牙根折断,最可能的解剖原因是( )","options":{"A":"单根扁平、根尖常弯曲","B":"根分叉大","C":"根管粗大","D":"三根","E":"牙骨质增生"},"answer":"A"},{"n":224,"type":"single","stem":"女性 65 岁,全口义齿修复,恢复牙冠外形高点的主要生理意义是( )","options":{"A":"美观","B":"食物排溢、保护牙龈并稳定义齿","C":"减小覆盖","D":"增加固位力","E":"增加咀嚼力"},"answer":"B"},{"n":225,"type":"single","stem":"男性 12 岁,牙尖交错牙合时上切牙切缘至下切牙唇面的水平距离为 6 mm,覆盖分度为( )","options":{"A":"Ⅳ°深覆盖","B":"Ⅲ°深覆盖","C":"Ⅱ°深覆盖","D":"正常","E":"Ⅰ°深覆盖"},"answer":"C"},{"n":226,"type":"single","stem":"检查发现上 6 近颊尖咬合于下 6 颊面沟的近中(约位于 65 楔状隙内),诊断为( )","options":{"A":"安氏Ⅱ类错牙合(远中错牙合)","B":"无法确定分类","C":"正常牙合","D":"安氏Ⅲ类错牙合","E":"安氏Ⅰ类错牙合"},"answer":"D"},{"n":227,"type":"single","stem":"男性 58 岁,全口后牙重度磨耗、前牙深覆牙合,双侧关节区酸胀,其关节创伤的机制是( )","options":{"A":"关节窝重度改建","B":"髁突后移","C":"关节盘穿孔","D":"髁突骨折","E":"髁突前移"},"answer":"B"},{"n":228,"type":"single","stem":"上前牙牙冠覆盖下前牙牙冠超过 2/3 者,诊断为( )","options":{"A":"远中错牙合","B":"Ⅱ°深覆牙合","C":"正常覆牙合","D":"Ⅲ°深覆牙合","E":"Ⅰ°深覆牙合"},"answer":"D"},{"n":229,"type":"single","stem":"女性 26 岁,前牙深覆盖 8 mm,其切道斜度最可能的表现是( )","options":{"A":"为零","B":"增大","C":"无法判断","D":"减小","E":"不变"},"answer":"D"},{"n":230,"type":"single","stem":"男性 20 岁,前牙呈\"地包天\",双侧磨牙近中关系,应诊断为( )","options":{"A":"开牙合","B":"安氏Ⅱ类","C":"安氏Ⅰ类","D":"正常牙合","E":"安氏Ⅲ类"},"answer":"E"},{"n":231,"type":"single","stem":"女性 35 岁,右侧颞下颌关节开口中期弹响、开口度 45 mm、开口型偏向右侧,最可能的诊断是( )","options":{"A":"右侧关节强直","B":"关节肿瘤","C":"右侧可复性关节盘前移位","D":"右侧不可复性盘前移位","E":"咀嚼肌痉挛"},"answer":"C"},{"n":232,"type":"single","stem":"男性 42 岁,半年来开口渐受限至 25 mm,被动开口不能增大,最可能的诊断是( )","options":{"A":"可复性盘前移位","B":"破伤风","C":"癔症","D":"关节脱位","E":"不可复性关节盘前移位"},"answer":"E"},{"n":233,"type":"single","stem":"女性 30 岁,长期右侧单侧咀嚼,最可能出现的改变是( )","options":{"A":"左侧牙石减少","B":"覆牙合减小","C":"双侧咀嚼肌对称发育","D":"右侧牙合面磨耗重、面部不对称","E":"开口度增大"},"answer":"D"},{"n":234,"type":"single","stem":"男性 50 岁,全口义齿戴入后咀嚼无力、关节酸痛,检查垂直距离过低。最可能的原因是( )","options":{"A":"牙弓过宽","B":"覆牙合过小","C":"息止牙合间隙过大","D":"息止牙合间隙过小","E":"覆盖过大"},"answer":"C"},{"n":235,"type":"single","stem":"女性 45 岁,检查见前伸运动时后牙有明显接触,正确的判断是( )","options":{"A":"正常现象","B":"尖牙保护牙合","C":"组牙功能牙合","D":"前伸牙合干扰","E":"平衡牙合"},"answer":"D"},{"n":236,"type":"single","stem":"男性 55 岁,尖牙磨耗严重、侧方运动时工作侧多牙接触,此牙合型称为( )","options":{"A":"平衡牙合","B":"尖牙保护牙合","C":"对刃牙合","D":"组牙功能牙合","E":"锁牙合"},"answer":"D"},{"n":237,"type":"single","stem":"女性 28 岁,检查发现下颌姿势位时上下牙列间隙约 6 mm,最可能的原因是( )","options":{"A":"开牙合","B":"深覆牙合","C":"深覆盖","D":"正常","E":"息止牙合间隙过大(垂直距离过低)"},"answer":"E"},{"n":238,"type":"single","stem":"男性 33 岁,左侧关节区压痛、咀嚼时加重,最可能的病因是( )","options":{"A":"骨折","B":"肿瘤","C":"关节强直","D":"关节盘移位伴滑膜炎","E":"龋病"},"answer":"D"},{"n":239,"type":"single","stem":"女性 38 岁,夜间磨牙史 10 年,最可能出现的牙体与关节改变是( )","options":{"A":"牙冠磨耗变短、垂直距离降低","B":"釉质增厚","C":"牙数增多","D":"牙冠变长、覆牙合加深","E":"牙根变长"},"answer":"A"},{"n":240,"type":"single","stem":"男性 46 岁,左侧后牙缺失 3 年未修复,最可能出现的继发改变是( )","options":{"A":"咬合加深","B":"对颌牙伸长、邻牙倾斜","C":"缺牙间隙变小","D":"覆牙合减小","E":"牙弓扩大"},"answer":"B"},{"n":241,"type":"single","stem":"女性 24 岁,全口牙列拥挤,最可能伴有的牙合特征是( )","options":{"A":"覆牙合覆盖异常及牙弓形态改变","B":"覆盖减小","C":"开牙合","D":"磨牙关系必然正常","E":"磨牙远中关系必然存在"},"answer":"A"},{"n":242,"type":"single","stem":"男性 40 岁,咬合检查发现 46 早于其他牙接触,最可能的后果是( )","options":{"A":"牙根吸收","B":"该牙牙周创伤、松动","C":"牙髓坏死","D":"牙龈增生","E":"牙冠折裂"},"answer":"B"},{"n":243,"type":"single","stem":"女性 52 岁,上前牙唇向倾斜、覆盖 10 mm,最可能的分度是( )","options":{"A":"Ⅲ°","B":"Ⅰ°","C":"Ⅱ°","D":"无法判断","E":"正常"},"answer":"A"},{"n":244,"type":"single","stem":"男性 14 岁,上下前牙垂直向无接触、仅后牙接触,应诊断为( )","options":{"A":"反牙合","B":"深覆牙合","C":"开牙合","D":"对刃牙合","E":"锁牙合"},"answer":"C"},{"n":245,"type":"single","stem":"女性 31 岁,右侧后牙反牙合伴下颌偏斜,最可能影响的是( )","options":{"A":"唾液分泌","B":"右侧咀嚼功能与面部对称性","C":"上颌窦","D":"舌运动","E":"左侧关节"},"answer":"B"},{"n":246,"type":"single","stem":"男性 60 岁,全口义齿修复时确定颌位关系最应参考( )","options":{"A":"ICP","B":"前伸位","C":"习惯性闭口位","D":"RCP 与 MPP","E":"最大开口位"},"answer":"D"},{"n":247,"type":"single","stem":"女性 27 岁,正畸治疗后 2 年下前牙复发拥挤,最可能的原因是( )","options":{"A":"牙冠磨耗","B":"牙量骨量不调未根本解决、舌肌压力过大","C":"牙周炎","D":"咬合过紧","E":"牙根吸收"},"answer":"B"},{"n":248,"type":"single","stem":"男性 48 岁,下颌 Spee 曲线过深,最可能影响的是( )","options":{"A":"唾液分泌","B":"牙弓宽度","C":"颏部形态","D":"前伸运动时的后牙分离","E":"覆牙合减小"},"answer":"D"},{"n":249,"type":"single","stem":"女性 36 岁,侧方运动时非工作侧后牙接触,此现象称为( )","options":{"A":"尖牙保护牙合","B":"非工作侧(平衡侧)牙合干扰","C":"组牙功能牙合","D":"工作侧干扰","E":"正常接触"},"answer":"B"},{"n":250,"type":"single","stem":"男性 22 岁,开口时下颌偏向左侧,提示( )","options":{"A":"左侧关节正常","B":"双侧对称","C":"右侧髁突运动受限或左侧翼外肌功能不足","D":"颞下颌关节强直","E":"上颌骨发育异常"},"answer":"C"},{"n":251,"type":"single","stem":"女性 44 岁,关节区可闻及\"破碎音\"、CBCT 示髁突骨质增生硬化,最可能的诊断是( )","options":{"A":"咀嚼肌痉挛","B":"关节脱位","C":"骨关节病","D":"关节强直","E":"可复性盘前移位"},"answer":"C"},{"n":252,"type":"single","stem":"男性 29 岁,打哈欠后不能闭口、流涎,最可能的诊断是( )","options":{"A":"关节盘穿孔","B":"关节强直","C":"咀嚼肌痉挛","D":"破伤风","E":"颞下颌关节急性前脱位"},"answer":"E"},{"n":253,"type":"single","stem":"女性 50 岁,后牙缺失致垂直距离降低,最可能出现( )","options":{"A":"牙弓扩大","B":"髁突后移、关节后区压迫症状","C":"髁突前移","D":"关节盘增厚","E":"开口过大"},"answer":"B"},{"n":254,"type":"single","stem":"男性 17 岁,替牙期上颌中切牙间隙 3 mm、唇系带附着低,最可能的诊断是( )","options":{"A":"牙量过大","B":"上唇系带附着异常","C":"多生牙","D":"牙周炎","E":"牙根折裂"},"answer":"B"},{"n":255,"type":"single","stem":"女性 39 岁,咬合时左侧关节弹响伴疼痛、开口受限 30 mm,最可能的诊断是( )","options":{"A":"骨关节病","B":"可复性盘前移位","C":"不可复性盘前移位伴滑膜炎","D":"关节强直","E":"关节肿瘤"},"answer":"C"},{"n":256,"type":"single","stem":"男性 62 岁,全口牙重度磨耗、垂直距离明显降低,咬合重建时首先应( )","options":{"A":"拔除余牙","B":"牙周手术","C":"恢复垂直距离与正中关系","D":"正畸治疗","E":"调磨对颌牙"},"answer":"C"},{"n":257,"type":"single","stem":"女性 25 岁,前牙覆牙合 1 mm、覆盖 2 mm,其牙合关系应判断为( )","options":{"A":"开牙合","B":"对刃牙合","C":"正常覆牙合覆盖","D":"深覆牙合","E":"深覆盖"},"answer":"C"},{"n":258,"type":"single","stem":"男性 34 岁,自述晨起颞下颌关节酸胀、牙关紧闭感,最可能的诱因是( )","options":{"A":"鼻窦炎","B":"牙周炎","C":"龋病","D":"口腔溃疡","E":"夜间磨牙(磨牙症)"},"answer":"E"},{"n":259,"type":"single","stem":"女性 58 岁,后牙全部缺失、仅剩前牙,最可能出现( )","options":{"A":"后牙磨耗","B":"覆盖减小","C":"牙弓增宽","D":"咬合垂直距离增大","E":"前牙过度磨耗与覆牙合加深"},"answer":"E"},{"n":260,"type":"single","stem":"男性 21 岁,双侧磨牙中性关系、前牙拥挤,安氏分类应为( )","options":{"A":"正常牙合","B":"安氏Ⅲ类","C":"无法分类","D":"安氏Ⅰ类","E":"安氏Ⅱ类"},"answer":"D"},{"n":261,"type":"single","stem":"女性 60 岁,36、46 缺失拟行修复,需快速评估咀嚼效率,最简便可行的方法是( )","options":{"A":"吞咽试验法","B":"比色法","C":"筛分称重法","D":"肌电图法","E":"吸光度法"},"answer":"C"},{"n":262,"type":"single","stem":"全口义齿患者常见的咀嚼类型是( )","options":{"A":"以垂直向为主的咀嚼","B":"双侧交替咀嚼","C":"单侧咀嚼","D":"前伸咀嚼","E":"双侧同时咀嚼"},"answer":"E"},{"n":263,"type":"single","stem":"男性 65 岁,全口义齿修复后咀嚼效率明显低于天然牙列,最主要的原因是( )","options":{"A":"牙数减少","B":"唾液增多","C":"舌体增大","D":"咬肌萎缩","E":"义齿基托面积大、牙合力分散且本体感觉下降"},"answer":"E"},{"n":264,"type":"single","stem":"女性 52 岁,口干、进食干性食物需饮水,最可能影响的功能是( )","options":{"A":"咀嚼与吞咽(食团形成困难)","B":"味觉","C":"发声","D":"呼吸","E":"听觉"},"answer":"A"},{"n":265,"type":"single","stem":"男性 40 岁,感冒后味觉减退 2 周,最可能受累的结构是( )","options":{"A":"鼓索(味觉纤维)","B":"三叉神经运动支","C":"面神经颞支","D":"舌下神经","E":"舌咽神经"},"answer":"A"},{"n":266,"type":"single","stem":"女性 70 岁,脑卒中后出现吞咽呛咳,最可能受损的吞咽分期是( )","options":{"A":"咀嚼期","B":"咽期(咽反射与喉保护)","C":"口腔期","D":"吸吮期","E":"食管期"},"answer":"B"},{"n":267,"type":"single","stem":"男性 55 岁,全口牙重度磨耗、牙本质暴露,出现冷热酸痛,其机制是( )","options":{"A":"牙髓充血","B":"釉质增生","C":"牙槽骨吸收","D":"牙龈炎症","E":"牙本质小管传导(流体动力学说)"},"answer":"E"},{"n":268,"type":"single","stem":"女性 30 岁,长时间咀嚼口香糖后咀嚼肌酸痛,最可能的原因是( )","options":{"A":"唾液分泌过多","B":"咀嚼肌过度活动致代谢产物堆积与疲劳","C":"关节强直","D":"牙髓炎","E":"牙周炎"},"answer":"B"},{"n":269,"type":"single","stem":"男性 45 岁,因牙列缺失长期进软食,最可能出现的消化系统影响是( )","options":{"A":"食欲增强","B":"唾液增多","C":"食物粉碎不足、增加胃肠负担","D":"味觉丧失","E":"胃酸减少"},"answer":"C"},{"n":270,"type":"single","stem":"女性 28 岁,咀嚼时右侧关节区弹响、咀嚼效率下降,咀嚼效率下降的主要原因应是( )","options":{"A":"釉质变薄","B":"舌体过大","C":"牙数减少","D":"唾液减少","E":"疼痛与关节运动受限致咀嚼节律紊乱"},"answer":"E"},{"n":271,"type":"single","stem":"男性 8 岁,咀嚼功能良好,其咀嚼力与成人相比( )","options":{"A":"无规律","B":"更大","C":"相同","D":"较小(咀嚼肌发育未成熟)","E":"无法比较"},"answer":"D"},{"n":272,"type":"single","stem":"女性 48 岁,一侧后牙缺失未修复,长期单侧咀嚼可导致( )","options":{"A":"非工作侧磨耗加重","B":"覆牙合减小","C":"唾液减少","D":"牙弓扩大","E":"双侧咀嚼效率均下降、工作侧磨耗加重"},"answer":"E"},{"n":273,"type":"single","stem":"男性 52 岁,腮腺浅叶切除术后右额纹消失、不能皱额,损伤的面神经分支是( )","options":{"A":"颈支","B":"下颌缘支","C":"颧支","D":"颊支","E":"颞支"},"answer":"E"},{"n":274,"type":"single","stem":"同一患者术后右眼睑不能完全闭合,损伤的分支是( )","options":{"A":"下颌缘支","B":"颧支","C":"颊支","D":"颈支","E":"颞支"},"answer":"B"},{"n":275,"type":"single","stem":"男性 30 岁,左腮腺区刀刺伤后左舌前 2/3 味觉减退、左下颌下腺及舌下腺分泌减少并伴左面瘫,受累的结构是( )","options":{"A":"鼓索","B":"岩大神经","C":"舌咽神经","D":"颈支","E":"镫骨肌神经"},"answer":"A"},{"n":276,"type":"single","stem":"下颌下腺及肿瘤切除术为保护面神经下颌缘支,切口应位于下颌骨下缘下方( )","options":{"A":"3.0 cm","B":"1.0 cm","C":"1.5~2.0 cm","D":"0.5 cm","E":"下颌下缘上方 0.5 cm"},"answer":"C"},{"n":277,"type":"single","stem":"女性 45 岁,进食时左下颌下区反复胀痛、餐后渐消退,最可能的原因是( )","options":{"A":"下颌下淋巴结炎","B":"下颌下腺导管(Wharton 管)结石","C":"舌下腺囊肿","D":"腮腺炎","E":"舌咽神经痛"},"answer":"B"},{"n":278,"type":"single","stem":"面瘫患者伴舌前 2/3 味觉减退、涎液分泌减少,但泪液分泌正常,损伤平面在( )","options":{"A":"岩大神经发出之后、鼓索发出处附近","B":"小脑脑桥角","C":"茎乳孔以下(颅外段)","D":"内耳门水平","E":"膝神经节以上(岩大神经发出之前)"},"answer":"A"},{"n":279,"type":"single","stem":"面神经颞支损伤后功能不易恢复的解剖学原因是( )","options":{"A":"行程过长","B":"位于腮腺深面","C":"位置表浅且与其他分支间缺少吻合支","D":"与面动脉伴行","E":"神经纤维直径最细"},"answer":"C"},{"n":280,"type":"single","stem":"腮腺深叶脓肿易向哪个间隙蔓延( )","options":{"A":"颞间隙","B":"颏下间隙","C":"眶下间隙","D":"咽旁间隙","E":"翼颌间隙"},"answer":"D"},{"n":281,"type":"single","stem":"面神经下颌缘支损伤的典型表现是( )","options":{"A":"患侧口角下垂、流涎","B":"患侧鼻唇沟变浅","C":"同侧额纹消失","D":"眼睑不能闭合","E":"鼓腮漏气"},"answer":"A"},{"n":282,"type":"single","stem":"腮腺手术中寻找面神经下颌缘支的重要解剖标志是( )","options":{"A":"耳大神经","B":"面动脉","C":"下颌后静脉","D":"腮腺管","E":"咬肌前缘"},"answer":"C"},{"n":283,"type":"single","stem":"女性 48 岁,腮腺肿瘤拟行浅叶切除,术中分离腮腺管时最应保护的神经是( )","options":{"A":"颈支","B":"舌神经","C":"颞支","D":"颊支","E":"耳大神经"},"answer":"D"},{"n":284,"type":"single","stem":"男性 36 岁,下颌下腺摘除术后出现下唇麻木,最可能受损的结构是( )","options":{"A":"舌下神经","B":"面动脉","C":"颏神经","D":"下颌缘支","E":"舌神经"},"answer":"C"},{"n":285,"type":"single","stem":"女性 55 岁,舌癌行半舌切除,为保留舌前 2/3 感觉应重点保护( )","options":{"A":"舌下神经","B":"舌咽神经","C":"鼓索","D":"下颌下神经节","E":"舌神经"},"answer":"E"},{"n":286,"type":"single","stem":"男性 24 岁,拔除 38 行下牙槽神经阻滞麻醉,进针的标志是( )","options":{"A":"下颌孔","B":"眶下孔","C":"腭大孔","D":"切牙孔","E":"颏孔"},"answer":"A"},{"n":287,"type":"single","stem":"女性 30 岁,拔除 16 需行腭大神经阻滞麻醉,进针点在( )","options":{"A":"下颌孔","B":"眶下孔","C":"腭大孔(上颌第三磨牙腭侧)","D":"颏孔","E":"切牙孔"},"answer":"C"},{"n":288,"type":"single","stem":"男性 40 岁,上颌前牙区手术需行鼻腭神经阻滞,进针点在( )","options":{"A":"腭大孔","B":"切牙孔","C":"上颌结节","D":"眶下孔","E":"颏孔"},"answer":"B"},{"n":289,"type":"single","stem":"女性 28 岁,上唇及鼻部疖肿挤压后出现高热、眼睑水肿,最可能的传播途径是( )","options":{"A":"直接蔓延至咽旁","B":"淋巴回流","C":"面静脉无瓣膜,逆行入海绵窦","D":"神经逆行","E":"面动脉逆行"},"answer":"C"},{"n":290,"type":"single","stem":"男性 33 岁,下颌第三磨牙冠周炎后出现张口受限、下颌支内侧压痛,最可能的间隙是( )","options":{"A":"颏下间隙","B":"咽旁间隙","C":"舌下间隙","D":"翼颌间隙","E":"眶下间隙"},"answer":"D"},{"n":291,"type":"single","stem":"女性 45 岁,咽侧壁肿胀、吞咽困难、张口轻度受限,最可能的间隙感染是( )","options":{"A":"眶下间隙","B":"翼颌间隙","C":"咽旁间隙","D":"颏下间隙","E":"咬肌间隙"},"answer":"C"},{"n":292,"type":"single","stem":"男性 26 岁,口底肿胀、舌体抬高、言语不清,最可能的间隙感染是( )","options":{"A":"咽旁间隙","B":"翼颌间隙","C":"颏下间隙","D":"舌下间隙","E":"咬肌间隙"},"answer":"D"},{"n":293,"type":"single","stem":"女性 50 岁,腮腺区外伤后进食时伤口流出清亮液体,最可能损伤的结构是( )","options":{"A":"面神经颊支","B":"腮腺导管(Stensen 管)","C":"面动脉","D":"腮腺鞘","E":"耳大神经"},"answer":"B"},{"n":294,"type":"single","stem":"男性 38 岁,下颌骨体部骨折后出现下唇麻木,最可能的原因是( )","options":{"A":"下颌管内的下牙槽神经损伤","B":"面神经下颌缘支损伤","C":"舌神经损伤","D":"舌下神经损伤","E":"颏神经断裂"},"answer":"A"},{"n":295,"type":"single","stem":"女性 42 岁,上颌骨骨折后出现咬合错乱,与哪一结构受损关系最密切( )","options":{"A":"牙槽突与三大支柱","B":"腭骨水平板","C":"鼻骨","D":"下颌支","E":"颧弓"},"answer":"A"},{"n":296,"type":"single","stem":"男性 60 岁,颈动脉三角区触及搏动性肿块,最需鉴别的结构是( )","options":{"A":"淋巴结","B":"腮腺","C":"下颌下腺","D":"颈动脉体瘤与颈总动脉分叉","E":"甲状腺"},"answer":"D"},{"n":297,"type":"single","stem":"女性 35 岁,三叉神经上颌支分布区电击样疼痛,扳机点在眶下孔附近,最可能累及( )","options":{"A":"舌神经","B":"颏神经","C":"眶下神经","D":"下牙槽神经","E":"耳颞神经"},"answer":"C"},{"n":298,"type":"single","stem":"男性 45 岁,舌下区囊性肿物、穿刺液黏稠拉丝,最可能来源于( )","options":{"A":"腮腺","B":"舌下阜","C":"舌下腺","D":"下颌下腺","E":"舌扁桃体"},"answer":"C"},{"n":299,"type":"single","stem":"女性 29 岁,伸舌偏向左侧、左侧舌肌萎缩,最可能受损的神经是( )","options":{"A":"左侧舌下神经","B":"左侧舌咽神经","C":"左侧下颌神经","D":"左侧舌神经","E":"左侧鼓索"},"answer":"A"},{"n":300,"type":"single","stem":"男性 52 岁,腮腺区手术后出现耳垂及耳后皮肤感觉减退,最可能损伤( )","options":{"A":"面神经颞支","B":"耳颞神经","C":"枕小神经","D":"耳大神经","E":"面神经颈支"},"answer":"D"}]},{"id":"u4","paper":"口腔解剖生理学","subject":"第 4 单元 · 题 301–400","questions":[{"n":301,"type":"single","stem":"牙冠各轴面上最突出的部分( )","options":{"A":"横嵴","B":"外形高点","C":"边缘嵴","D":"斜嵴","E":"轴嵴"},"answer":"B"},{"n":302,"type":"single","stem":"下颌第一前磨牙颊尖三角嵴与舌尖三角嵴相连横过牙合面形成的结构( )","options":{"A":"边缘嵴","B":"斜嵴","C":"轴嵴","D":"外形高点","E":"横嵴"},"answer":"E"},{"n":303,"type":"single","stem":"上颌第一磨牙远中颊尖三角嵴与近中舌尖三角嵴相连形成的结构( )","options":{"A":"斜嵴","B":"横嵴","C":"轴嵴","D":"外形高点","E":"边缘嵴"},"answer":"A"},{"n":304,"type":"single","stem":"髁突位于关节窝生理最后位时的闭口接触位( )","options":{"A":"后退接触位(RCP)","B":"牙尖交错位(ICP)","C":"切道","D":"下颌姿势位(MPP)","E":"息止牙合间隙"},"answer":"A"},{"n":305,"type":"single","stem":"下颌前伸至上切牙切缘相对后返回 ICP 过程中,下前牙切缘滑行的轨道( )","options":{"A":"息止牙合间隙","B":"下颌姿势位(MPP)","C":"后退接触位(RCP)","D":"切道","E":"牙尖交错位(ICP)"},"answer":"D"},{"n":306,"type":"single","stem":"横刷牙导致的前后牙唇颊面楔状缺损( )","options":{"A":"牙隐裂","B":"磨耗","C":"磨损","D":"酸蚀","E":"龋"},"answer":"C"},{"n":307,"type":"single","stem":"长期胃酸反流导致的后牙舌腭面点状凹坑( )","options":{"A":"磨损","B":"磨耗","C":"龋","D":"酸蚀","E":"牙隐裂"},"answer":"D"},{"n":308,"type":"single","stem":"咀嚼过程中牙面与牙面摩擦造成的牙硬组织渐进性损耗( )","options":{"A":"酸蚀","B":"磨损","C":"龋","D":"牙隐裂","E":"磨耗"},"answer":"E"},{"n":309,"type":"single","stem":"下颌神经出颅的孔裂( )","options":{"A":"茎乳孔","B":"卵圆孔","C":"破裂孔","D":"圆孔","E":"棘孔"},"answer":"B"},{"n":310,"type":"single","stem":"面神经出颅的孔裂( )","options":{"A":"破裂孔","B":"棘孔","C":"茎乳孔","D":"圆孔","E":"卵圆孔"},"answer":"C"},{"n":311,"type":"single","stem":"从牙尖顶斜向牙冠轴面的嵴( )","options":{"A":"边缘嵴","B":"三角嵴","C":"轴嵴","D":"颈嵴","E":"切嵴"},"answer":"B"},{"n":312,"type":"single","stem":"构成牙合面窝近、远中边界的嵴( )","options":{"A":"边缘嵴","B":"颈嵴","C":"切嵴","D":"三角嵴","E":"轴嵴"},"answer":"A"},{"n":313,"type":"single","stem":"唇颊面近颈部呈水平方向隆起的嵴( )","options":{"A":"切嵴","B":"轴嵴","C":"颈嵴","D":"三角嵴","E":"边缘嵴"},"answer":"C"},{"n":314,"type":"single","stem":"牙尖交错牙合时上颌牙盖过下颌牙的水平距离( )","options":{"A":"反牙合","B":"对刃牙合","C":"覆牙合","D":"覆盖","E":"锁牙合"},"answer":"D"},{"n":315,"type":"single","stem":"上下切牙切缘相对、覆牙合覆盖均消失的牙合型( )","options":{"A":"反牙合","B":"锁牙合","C":"覆牙合","D":"对刃牙合","E":"覆盖"},"answer":"D"},{"n":316,"type":"single","stem":"用光栅分光光度计测定咀嚼后试物悬浊液的方法( )","options":{"A":"比色法","B":"吸光度法","C":"肌电图法","D":"筛分称重法","E":"牙合力计法"},"answer":"B"},{"n":317,"type":"single","stem":"将咀嚼后的明胶放入苋菜红溶液中测定吸附程度的方法( )","options":{"A":"比色法","B":"肌电图法","C":"牙合力计法","D":"吸光度法","E":"筛分称重法"},"answer":"A"},{"n":318,"type":"single","stem":"按(总量−余量)÷总量×100% 计算的方法( )","options":{"A":"肌电图法","B":"牙合力计法","C":"比色法","D":"筛分称重法","E":"吸光度法"},"answer":"D"},{"n":319,"type":"single","stem":"下颌下腺管的别称( )","options":{"A":"Stensen 管","B":"舌下皱襞","C":"腮腺乳头","D":"Wharton 管","E":"舌下阜"},"answer":"D"},{"n":320,"type":"single","stem":"腮腺管在上颌第二磨牙颊侧黏膜的开口结构( )","options":{"A":"舌下阜","B":"Stensen 管","C":"舌下皱襞","D":"腮腺乳头","E":"Wharton 管"},"answer":"D"},{"n":321,"type":"single","stem":"牙冠上近似锥体形的显著隆起,位于咬合处( )","options":{"A":"窝","B":"嵴","C":"点隙","D":"沟","E":"牙尖"},"answer":"E"},{"n":322,"type":"single","stem":"牙冠表面不规则的凹陷( )","options":{"A":"牙尖","B":"嵴","C":"点隙","D":"窝","E":"沟"},"answer":"D"},{"n":323,"type":"single","stem":"三条以上发育沟汇合处的点状凹陷,龋易发( )","options":{"A":"沟","B":"窝","C":"点隙","D":"牙尖","E":"嵴"},"answer":"C"},{"n":324,"type":"single","stem":"上颌第一前磨牙的牙根类型( )","options":{"A":"融合根","B":"多根","C":"双根(颊舌各一)","D":"三根","E":"单根"},"answer":"C"},{"n":325,"type":"single","stem":"上颌第一磨牙的牙根类型( )","options":{"A":"双根(颊舌各一)","B":"单根","C":"融合根","D":"三根","E":"多根"},"answer":"D"},{"n":326,"type":"single","stem":"下颌第一磨牙的牙根类型( )","options":{"A":"双根(颊舌各一)","B":"三根","C":"融合根","D":"单根","E":"多根"},"answer":"A"},{"n":327,"type":"single","stem":"上颌第一磨牙牙合面斜行相连的嵴( )","options":{"A":"横嵴","B":"畸形中央尖","C":"远中尖","D":"斜嵴","E":"卡氏尖"},"answer":"D"},{"n":328,"type":"single","stem":"下颌第一磨牙特有的是( )","options":{"A":"远中尖","B":"横嵴","C":"畸形中央尖","D":"卡氏尖","E":"斜嵴"},"answer":"A"},{"n":329,"type":"single","stem":"下颌第二前磨牙牙合面中央的圆锥状突起( )","options":{"A":"横嵴","B":"远中尖","C":"斜嵴","D":"畸形中央尖","E":"卡氏尖"},"answer":"D"},{"n":330,"type":"single","stem":"乳牙与恒牙相比,牙冠颜色的特点是( )","options":{"A":"体积小","B":"色白","C":"釉质薄","D":"根分叉大","E":"颈嵴明显"},"answer":"B"},{"n":331,"type":"single","stem":"乳牙颈部收缩明显的原因是( )","options":{"A":"色白","B":"根分叉大","C":"体积小","D":"颈嵴明显","E":"釉质薄"},"answer":"D"},{"n":332,"type":"single","stem":"乳磨牙牙根的重要特点是( )","options":{"A":"体积小","B":"根分叉大","C":"颈嵴明显","D":"色白","E":"釉质薄"},"answer":"B"},{"n":333,"type":"single","stem":"髓腔位于牙冠内的部分( )","options":{"A":"髓室","B":"侧支根管","C":"根管","D":"根尖孔","E":"髓角"},"answer":"A"},{"n":334,"type":"single","stem":"髓室向牙尖突起伸入的部分( )","options":{"A":"根管","B":"根尖孔","C":"髓室","D":"髓角","E":"侧支根管"},"answer":"D"},{"n":335,"type":"single","stem":"连接髓腔与牙周组织的通道,可致旁路感染( )","options":{"A":"根管","B":"侧支根管","C":"根尖孔","D":"髓室","E":"髓角"},"answer":"B"},{"n":336,"type":"single","stem":"第一颗乳牙萌出约在( )","options":{"A":"6 个月","B":"12 岁","C":"18 岁","D":"2.5 岁","E":"6 岁"},"answer":"A"},{"n":337,"type":"single","stem":"乳牙列建牙合完成约在( )","options":{"A":"6 岁","B":"12 岁","C":"18 岁","D":"6 个月","E":"2.5 岁"},"answer":"E"},{"n":338,"type":"single","stem":"第一恒磨牙萌出约在( )","options":{"A":"18 岁","B":"2.5 岁","C":"6 岁","D":"12 岁","E":"6 个月"},"answer":"C"},{"n":339,"type":"single","stem":"上颌牙盖过下颌牙唇颊面的垂直距离( )","options":{"A":"对刃牙合","B":"反牙合","C":"覆盖","D":"覆牙合","E":"开牙合"},"answer":"D"},{"n":340,"type":"single","stem":"上下前牙垂直向无接触( )","options":{"A":"覆盖","B":"对刃牙合","C":"反牙合","D":"覆牙合","E":"开牙合"},"answer":"E"},{"n":341,"type":"single","stem":"下颌牙位于上颌牙唇颊侧( )","options":{"A":"开牙合","B":"对刃牙合","C":"覆盖","D":"反牙合","E":"覆牙合"},"answer":"D"},{"n":342,"type":"single","stem":"上下第一磨牙呈中性关系( )","options":{"A":"安氏Ⅰ类","B":"正常牙合","C":"安氏Ⅳ类","D":"安氏Ⅲ类","E":"安氏Ⅱ类"},"answer":"A"},{"n":343,"type":"single","stem":"上下第一磨牙呈远中关系( )","options":{"A":"安氏Ⅳ类","B":"正常牙合","C":"安氏Ⅲ类","D":"安氏Ⅱ类","E":"安氏Ⅰ类"},"answer":"D"},{"n":344,"type":"single","stem":"上下第一磨牙呈近中关系( )","options":{"A":"正常牙合","B":"安氏Ⅲ类","C":"安氏Ⅰ类","D":"安氏Ⅳ类","E":"安氏Ⅱ类"},"answer":"B"},{"n":345,"type":"single","stem":"牙尖交错牙合时下颌的位置( )","options":{"A":"牙尖交错位","B":"后退接触位","C":"下颌姿势位","D":"前伸位","E":"最大开口位"},"answer":"A"},{"n":346,"type":"single","stem":"头直立、口腔无功能活动时下颌的位置( )","options":{"A":"前伸位","B":"牙尖交错位","C":"后退接触位","D":"下颌姿势位","E":"最大开口位"},"answer":"D"},{"n":347,"type":"single","stem":"髁突位于关节窝生理最后位时的位置( )","options":{"A":"最大开口位","B":"后退接触位","C":"牙尖交错位","D":"前伸位","E":"下颌姿势位"},"answer":"B"},{"n":348,"type":"single","stem":"张口 18~25 mm 以内、髁突在关节下腔的单纯转动( )","options":{"A":"铰链运动","B":"侧方运动","C":"前伸运动","D":"滑动运动","E":"开闭口运动"},"answer":"A"},{"n":349,"type":"single","stem":"双侧髁突对称向前下移动( )","options":{"A":"铰链运动","B":"滑动运动","C":"开闭口运动","D":"侧方运动","E":"前伸运动"},"answer":"E"},{"n":350,"type":"single","stem":"关节的功能面之一,其后斜面与髁突前斜面相接( )","options":{"A":"髁突","B":"关节囊","C":"双板区","D":"关节窝","E":"关节盘"},"answer":"D"},{"n":351,"type":"single","stem":"分隔关节上、下腔的结构( )","options":{"A":"关节窝","B":"关节盘","C":"关节囊","D":"髁突","E":"双板区"},"answer":"B"},{"n":352,"type":"single","stem":"富含血管神经、为关节痛主要来源的结构( )","options":{"A":"关节窝","B":"双板区","C":"关节盘","D":"关节囊","E":"髁突"},"answer":"B"},{"n":353,"type":"single","stem":"防止髁突向外侧脱位的韧带( )","options":{"A":"茎突下颌韧带","B":"颞下颌韧带","C":"翼下颌韧带","D":"盘锤韧带","E":"蝶下颌韧带"},"answer":"B"},{"n":354,"type":"single","stem":"限制下颌过度前伸的韧带( )","options":{"A":"蝶下颌韧带","B":"茎突下颌韧带","C":"翼下颌韧带","D":"颞下颌韧带","E":"盘锤韧带"},"answer":"B"},{"n":355,"type":"single","stem":"下颌牙列的纵牙合曲线( )","options":{"A":"切道","B":"补偿曲线","C":"髁道","D":"Spee 曲线","E":"Wilson 曲线"},"answer":"D"},{"n":356,"type":"single","stem":"上颌牙列的纵牙合曲线( )","options":{"A":"髁道","B":"Spee 曲线","C":"切道","D":"Wilson 曲线","E":"补偿曲线"},"answer":"E"},{"n":357,"type":"single","stem":"左右后牙牙合面连线的横向曲线( )","options":{"A":"Spee 曲线","B":"补偿曲线","C":"Wilson 曲线","D":"切道","E":"髁道"},"answer":"C"},{"n":358,"type":"single","stem":"侧方运动时仅工作侧尖牙接触( )","options":{"A":"组牙功能牙合","B":"双侧交替咀嚼","C":"单侧咀嚼","D":"平衡牙合","E":"尖牙保护牙合"},"answer":"E"},{"n":359,"type":"single","stem":"侧方运动时工作侧前磨牙与磨牙共同接触( )","options":{"A":"双侧交替咀嚼","B":"组牙功能牙合","C":"尖牙保护牙合","D":"单侧咀嚼","E":"平衡牙合"},"answer":"B"},{"n":360,"type":"single","stem":"上前牙覆盖下前牙冠超过 2/3( )","options":{"A":"锁牙合","B":"深覆盖","C":"反牙合","D":"拥挤","E":"深覆牙合"},"answer":"E"},{"n":361,"type":"single","stem":"上切牙切缘至下切牙唇面水平距离>7 mm( )","options":{"A":"拥挤","B":"深覆牙合","C":"深覆盖","D":"锁牙合","E":"反牙合"},"answer":"C"},{"n":362,"type":"single","stem":"牙尖交错牙合时个别牙先于其他牙接触( )","options":{"A":"磨耗","B":"垂直距离降低","C":"咬合创伤","D":"牙合干扰","E":"早接触"},"answer":"E"},{"n":363,"type":"single","stem":"异常牙合力超过牙周组织耐受造成的损伤( )","options":{"A":"垂直距离降低","B":"咬合创伤","C":"牙合干扰","D":"早接触","E":"磨耗"},"answer":"B"},{"n":364,"type":"single","stem":"不可复性关节盘前移位的典型体征( )","options":{"A":"弹响","B":"破碎音","C":"关节区压痛","D":"开口度减小","E":"开口型偏斜"},"answer":"D"},{"n":365,"type":"single","stem":"骨关节病的典型体征( )","options":{"A":"弹响","B":"破碎音","C":"关节区压痛","D":"开口型偏斜","E":"开口度减小"},"answer":"B"},{"n":366,"type":"single","stem":"重度磨耗致垂直距离降低时髁突的位置变化( )","options":{"A":"髁突前移","B":"髁突骨折","C":"髁突后移","D":"髁突外侧移位","E":"关节强直"},"answer":"C"},{"n":367,"type":"single","stem":"最大开口时髁突越过关节结节前方的状态( )","options":{"A":"髁突骨折","B":"髁突后移","C":"髁突前移","D":"关节强直","E":"髁突外侧移位"},"answer":"C"},{"n":368,"type":"single","stem":"咀嚼肌所能发出的最大力( )","options":{"A":"咀嚼力","B":"咀嚼周期","C":"咀嚼速度","D":"咀嚼效率","E":"牙合力"},"answer":"A"},{"n":369,"type":"single","stem":"实际咀嚼时牙所承受的力( )","options":{"A":"咀嚼力","B":"咀嚼速度","C":"咀嚼效率","D":"咀嚼周期","E":"牙合力"},"answer":"E"},{"n":370,"type":"single","stem":"一定时间内对定量食物嚼细的程度( )","options":{"A":"牙合力","B":"咀嚼力","C":"咀嚼速度","D":"咀嚼效率","E":"咀嚼周期"},"answer":"D"},{"n":371,"type":"single","stem":"唾液中的溶菌酶所起的作用( )","options":{"A":"淀粉酶初步消化","B":"抗菌与免疫","C":"分泌胃蛋白酶","D":"湿润溶解食物","E":"形成获得性膜"},"answer":"B"},{"n":372,"type":"single","stem":"唾液糖蛋白吸附于牙面形成( )","options":{"A":"形成获得性膜","B":"湿润溶解食物","C":"淀粉酶初步消化","D":"抗菌与免疫","E":"分泌胃蛋白酶"},"answer":"A"},{"n":373,"type":"single","stem":"唾液不具备的功能是( )","options":{"A":"湿润溶解食物","B":"形成获得性膜","C":"淀粉酶初步消化","D":"抗菌与免疫","E":"分泌胃蛋白酶"},"answer":"E"},{"n":374,"type":"single","stem":"上颌神经出颅的孔( )","options":{"A":"茎乳孔","B":"棘孔","C":"圆孔","D":"卵圆孔","E":"颈静脉孔"},"answer":"C"},{"n":375,"type":"single","stem":"脑膜中动脉经行的孔( )","options":{"A":"卵圆孔","B":"茎乳孔","C":"棘孔","D":"颈静脉孔","E":"圆孔"},"answer":"C"},{"n":376,"type":"single","stem":"面神经出颅的孔( )","options":{"A":"茎乳孔","B":"圆孔","C":"棘孔","D":"卵圆孔","E":"颈静脉孔"},"answer":"A"},{"n":377,"type":"single","stem":"支配额肌、损伤后额纹消失( )","options":{"A":"下颌缘支","B":"颊支","C":"颈支","D":"颞支","E":"颧支"},"answer":"D"},{"n":378,"type":"single","stem":"与腮腺管伴行、位于管上下 10 mm 内( )","options":{"A":"颈支","B":"颞支","C":"颊支","D":"颧支","E":"下颌缘支"},"answer":"B"},{"n":379,"type":"single","stem":"越过下颌后静脉浅面、损伤后口角下垂( )","options":{"A":"颈支","B":"颞支","C":"颊支","D":"下颌缘支","E":"颧支"},"answer":"D"},{"n":380,"type":"single","stem":"出眶上裂的分支( )","options":{"A":"下牙槽神经","B":"上颌神经","C":"下颌神经","D":"舌神经","E":"眼神经"},"answer":"E"},{"n":381,"type":"single","stem":"含支配咀嚼肌运动纤维的分支( )","options":{"A":"上颌神经","B":"舌神经","C":"下颌神经","D":"下牙槽神经","E":"眼神经"},"answer":"C"},{"n":382,"type":"single","stem":"经下颌管前行、终支为颏神经( )","options":{"A":"舌神经","B":"下牙槽神经","C":"上颌神经","D":"眼神经","E":"下颌神经"},"answer":"B"},{"n":383,"type":"single","stem":"位于下颌后窝、导管开口于上颌第二磨牙颊侧( )","options":{"A":"下颌下腺","B":"腮腺乳头","C":"舌下腺","D":"腮腺","E":"舌下阜"},"answer":"D"},{"n":384,"type":"single","stem":"位于下颌下三角、导管开口于舌下阜( )","options":{"A":"腮腺乳头","B":"舌下阜","C":"下颌下腺","D":"舌下腺","E":"腮腺"},"answer":"C"},{"n":385,"type":"single","stem":"小管开口于舌下襞的腺体( )","options":{"A":"腮腺乳头","B":"下颌下腺","C":"舌下腺","D":"腮腺","E":"舌下阜"},"answer":"C"},{"n":386,"type":"single","stem":"起自颧弓、止于下颌角附近的咀嚼肌( )","options":{"A":"咬肌","B":"颞肌","C":"二腹肌","D":"翼内肌","E":"翼外肌"},"answer":"A"},{"n":387,"type":"single","stem":"止于冠突的咀嚼肌( )","options":{"A":"咬肌","B":"颞肌","C":"翼外肌","D":"翼内肌","E":"二腹肌"},"answer":"B"},{"n":388,"type":"single","stem":"双侧收缩使下颌前伸、单侧收缩使下颌偏向对侧的肌肉( )","options":{"A":"翼外肌","B":"二腹肌","C":"翼内肌","D":"颞肌","E":"咬肌"},"answer":"A"},{"n":389,"type":"single","stem":"下牙槽神经阻滞麻醉的进针标志( )","options":{"A":"下颌角","B":"下颌管","C":"颏孔","D":"冠突","E":"下颌孔"},"answer":"E"},{"n":390,"type":"single","stem":"颏神经穿出的孔( )","options":{"A":"下颌孔","B":"颏孔","C":"冠突","D":"下颌管","E":"下颌角"},"answer":"B"},{"n":391,"type":"single","stem":"下牙槽神经血管走行的骨性管道( )","options":{"A":"下颌孔","B":"下颌管","C":"冠突","D":"颏孔","E":"下颌角"},"answer":"B"},{"n":392,"type":"single","stem":"上颌骨容纳牙根的突起( )","options":{"A":"腭大孔","B":"腭突","C":"颧突","D":"额突","E":"牙槽突"},"answer":"E"},{"n":393,"type":"single","stem":"参与构成硬腭前部的突起( )","options":{"A":"腭突","B":"额突","C":"颧突","D":"腭大孔","E":"牙槽突"},"answer":"A"},{"n":394,"type":"single","stem":"腭大神经穿出的孔( )","options":{"A":"额突","B":"颧突","C":"腭大孔","D":"腭突","E":"牙槽突"},"answer":"C"},{"n":395,"type":"single","stem":"位于下颌支内侧与翼内肌之间,感染后张口受限明显( )","options":{"A":"眶下间隙","B":"舌下间隙","C":"翼颌间隙","D":"颏下间隙","E":"咽旁间隙"},"answer":"C"},{"n":396,"type":"single","stem":"位于翼内肌内侧与咽侧壁之间( )","options":{"A":"眶下间隙","B":"舌下间隙","C":"翼颌间隙","D":"颏下间隙","E":"咽旁间隙"},"answer":"E"},{"n":397,"type":"single","stem":"位于口底,感染后舌体抬高、可压迫气道( )","options":{"A":"眶下间隙","B":"颏下间隙","C":"翼颌间隙","D":"舌下间隙","E":"咽旁间隙"},"answer":"D"},{"n":398,"type":"single","stem":"全口义齿垂直距离恢复不足时,患者最可能表现为( )","options":{"A":"息止牙合间隙过大","B":"长正中(RCP–ICP 不重合)","C":"牙尖交错位不稳定","D":"垂直距离过高","E":"垂直距离过低"},"answer":"E"},{"n":399,"type":"single","stem":"RCP 与 ICP 之间约 1 mm 的滑动距离称为( )","options":{"A":"垂直距离过低","B":"垂直距离过高","C":"息止牙合间隙过大","D":"长正中(RCP–ICP 不重合)","E":"牙尖交错位不稳定"},"answer":"D"},{"n":400,"type":"single","stem":"义齿修复后面部下 1/3 过长、关节酸痛、咀嚼肌紧张,最可能的原因是( )","options":{"A":"长正中(RCP–ICP 不重合)","B":"垂直距离过低","C":"牙尖交错位不稳定","D":"垂直距离过高","E":"息止牙合间隙过大"},"answer":"D"}]}]};
 const LSKEY = 'oral_anat_quiz_v1';
@@ -407,7 +489,7 @@ function totalStat(){
 /* ---------- 首页 ---------- */
 function renderHome(){
   S.view='tab'; S.tab='home'; setTabbar('home');
-  topbar('口腔解剖生理学刷题');
+  $('#topbar').innerHTML='';
   const t = todayStat(), goal = store.settings.goal||30;
   const g = totalStat(), TOTAL = BANK.sets.reduce((a,s)=>a+s.questions.length,0);
   const donePct = TOTAL? Math.round(g.q/TOTAL*100):0;
@@ -415,37 +497,29 @@ function renderHome(){
   const R=26, C=2*Math.PI*R;
   const groups = {};
   BANK.sets.forEach(s=>{ (groups[s.paper]=groups[s.paper]||[]).push(s); });
+  const icons = ['🦷','🪥','🔬','🧠','📐','🫧','🪞','🧪'];
+  let idx = 0;
 
-  let html = `<div class="cover">
-    <div class="cover-orb o1"></div><div class="cover-orb o2"></div><div class="cover-orb o3"></div>
-    <svg class="cover-tooth" viewBox="0 0 120 140" aria-hidden="true">
-      <path d="M60 8c-10 0-16 5-24 5S20 8 14 16C6 26 10 44 16 58c5 12 8 26 10 40 2 13 6 26 13 26 8 0 8-18 10-32 2-13 4-22 11-22s9 9 11 22c2 14 2 32 10 32 7 0 11-13 13-26 2-14 5-28 10-40 6-14 10-32 2-42-6-8-14-3-22-3s-14-5-24-5z" fill="none" stroke="currentColor" stroke-width="2.2"/>
-    </svg>
-    <div class="cover-top">
-      <span class="cover-pill"><i></i>2026 口腔解剖生理学</span>
-      <span class="cover-en">ORAL ANATOMY · STUDY</span>
+  let html = `<section class="hero">
+    <span class="hero-eyebrow">ORAL ANATOMY STUDY SPACE</span>
+    <h1 class="hero-title">把口腔解剖<br>刷成肌肉记忆</h1>
+    <p class="hero-sub">400 道客观题 + 90 道主观题，练习、背题、模拟考试一体化。每天练一点，把每个考点都刷成本能。</p>
+    <div class="hero-actions">
+      <button class="btn-main" id="heroStart">开始刷题 <span>→</span></button>
+      <button class="btn-ghost" id="heroSubj">主观题专项</button>
     </div>
-    <h2>把口腔解剖<br><span>刷成肌肉记忆</span></h2>
-    <p class="cover-sub">400 道客观题 + 90 道主观题，练习、背题、模拟考试一体化。</p>
-    <div class="cover-stats">
-      <div><b>${TOTAL}</b><span>客观题</span></div>
-      <div><b>${SUBJECTIVE.length}</b><span>主观题</span></div>
-      <div><b>${BANK.sets.length}</b><span>练习单元</span></div>
-      <div><b>${g.rate}%</b><span>正确率</span></div>
-    </div>
-    <div class="cover-cta">
-      <button class="cover-btn main" id="heroStart">开始刷题 <span>→</span></button>
-      <button class="cover-btn ghost" id="heroSubj">主观题专项</button>
-    </div>
-    <div class="cover-progress">
-      <div class="cp-h"><span>总进度</span><b>${g.q} / ${TOTAL}</b></div>
-      <div class="cp-bar"><i style="width:${donePct}%"></i></div>
-    </div>
-  </div>
-  <div class="home-body">
+  </section>
+
+  <section class="stats-grid" id="homeKpis">
+    <div class="stat-card"><span class="stat-icon">📘</span><div class="stat-num">${TOTAL}</div><div class="stat-label">客观题</div></div>
+    <div class="stat-card"><span class="stat-icon p">✍️</span><div class="stat-num">${SUBJECTIVE.length}</div><div class="stat-label">主观题</div></div>
+    <div class="stat-card"><span class="stat-icon g">✅</span><div class="stat-num">${g.q}<small>/${TOTAL}</small></div><div class="stat-label">已答 · 总进度 ${donePct}%</div></div>
+    <div class="stat-card"><span class="stat-icon a">🎯</span><div class="stat-num">${g.rate}<small>%</small></div><div class="stat-label">正确率 · 答对 ${g.c}</div></div>
+  </section>
+
   <div class="card today">
     <div class="ring">
-      <svg width="62" height="62"><circle cx="31" cy="31" r="${R}" stroke="var(--card2)" stroke-width="6" fill="none"/>
+      <svg width="62" height="62"><circle cx="31" cy="31" r="${R}" stroke="var(--bg2)" stroke-width="6" fill="none"/>
       <circle cx="31" cy="31" r="${R}" stroke="var(--primary)" stroke-width="6" fill="none"
         stroke-dasharray="${C}" stroke-dashoffset="${C*(1-pct/100)}" stroke-linecap="round"/></svg>
       <div class="c">${pct}%</div>
@@ -456,24 +530,14 @@ function renderHome(){
     </div>
     <div class="streak"><b>${streak()}</b><span>连续打卡</span></div>
   </div>
-  <div class="kpis" id="homeKpis">
-    <div class="kpi"><b>${g.q}</b><span>已答</span></div>
-    <div class="kpi ok"><b>${g.c}</b><span>答对</span></div>
-    <div class="kpi bad"><b>${g.q-g.c}</b><span>答错</span></div>
-    <div class="kpi"><b>${g.rate}%</b><span>正确率</span></div>
-  </div>
-  <div class="card overall">
-    <div class="oh"><span>总进度</span><b style="margin-left:auto">${g.q} / ${TOTAL} 题</b></div>
-    <div class="track"><i style="width:${donePct}%"></i></div>
-  </div>
+
   <div class="searchbox" id="searchEntry"><span>🔍</span><span>搜索题干 / 选项关键词</span></div>`;
 
   const lastId = Object.keys(store.last).pop();
   if(lastId && getSet(lastId)){
     const s=getSet(lastId), i=store.last[lastId]||0;
-    const q=s.questions[Math.min(i, s.questions.length-1)];
     html += `<div class="card cont" id="contCard">
-      <div style="font-size:20px">▶️</div>
+      <div style="font-size:19px">▶️</div>
       <div class="t"><b>继续上次：${esc(s.paper)} · ${esc(s.subject)}</b>
       <span>第 ${Math.min(i, s.questions.length-1)+1} 题 / 共 ${s.questions.length} 题</span></div>
       <div class="go">继续</div></div>`;
@@ -481,36 +545,49 @@ function renderHome(){
 
   Object.keys(groups).forEach(paper=>{
     const sets=groups[paper], scanned=sets.some(s=>s.scanned);
-    html += `<section class="paper"><div class="paper-h"><h3>${esc(paper)}</h3>
-      ${scanned?'<span class="tag warn">扫描件·部分题已剔除</span>':''}</div>`;
+    html += `<section class="block"><div class="block-h"><h3>${esc(paper)}</h3>
+      ${scanned?'<span class="tag warn">扫描件·部分题已剔除</span>':''}</div><div class="list-card">`;
     sets.forEach(s=>{
       const r = store.records[s.id]||{};
       const done = Object.values(r).filter(x=>x && x.ok!==null && x.ok!==undefined).length;
       const total = s.questions.length;
       const ok = Object.values(r).filter(x=>x && x.ok).length;
       const pct2 = total? Math.round(done/total*100):0;
-      html += `<div class="sub-row" data-open="${s.id}">
-        <div style="flex:1"><div class="name">${esc(s.subject)}</div>
-        <div class="meta">${total} 题 · 已做 ${done} · 正确 ${ok}</div></div>
-        <div class="bar"><i style="width:${pct2}%"></i></div>
-        <button class="go">开始</button></div>`;
+      const ic = icons[idx % icons.length]; idx++;
+      html += `<button class="unit-row" data-open="${s.id}">
+        <span class="unit-icon">${ic}</span>
+        <span class="unit-main">
+          <span class="unit-title">${esc(s.subject)}</span>
+          <span class="unit-meta">${total} 题<span class="dot"></span>已做 ${done}<span class="dot"></span>正确 ${ok}</span>
+        </span>
+        <span class="unit-bar"><i style="width:${pct2}%"></i></span>
+        <span class="unit-go">开始</span>
+      </button>`;
     });
-    html += `</section>`;
+    html += `</div></section>`;
   });
-  html += `<section class="paper"><div class="paper-h"><h3>主观题</h3><span class="tag">${SUBJECTIVE.length} 题</span></div>
-    ${SUBJ_TYPES.map(t=>{
-      const cnt=SUBJECTIVE.filter(x=>subjType(x.n).key===t.key).length;
-      const d=subjDoneCount(t.key);
-      return `<div class="sub-row" data-subjtype="${t.key}">
-        <div style="flex:1"><div class="name">${t.name}</div>
-        <div class="meta">${cnt} 题 · 已掌握 ${d} · 答案待补充</div></div>
-        <div class="bar"><i style="width:${cnt?Math.round(d/cnt*100):0}%"></i></div>
-        <button class="go">进入</button></div>`;
-    }).join('')}
-  </section>`;
-  html += `<div class="hint">练习模式选完即判题；模拟考试 90 分钟、100 题 1 分；背题模式直接看答案。</div></div>`;
+
+  html += `<section class="block"><div class="block-h"><h3>主观题</h3><span class="more">${SUBJECTIVE.length} 题</span></div><div class="list-card">`;
+  SUBJ_TYPES.forEach((tt, ti)=>{
+    const cnt=SUBJECTIVE.filter(x=>subjType(x.n).key===tt.key).length;
+    const d=subjDoneCount(tt.key);
+    const ic = ['📖','📝','🧾','🩺'][ti % 4];
+    html += `<button class="unit-row" data-subjtype="${tt.key}">
+      <span class="unit-icon">${ic}</span>
+      <span class="unit-main">
+        <span class="unit-title">${tt.name}</span>
+        <span class="unit-meta">${cnt} 题<span class="dot"></span>已掌握 ${d}<span class="dot"></span>答案待补充</span>
+      </span>
+      <span class="unit-bar"><i style="width:${cnt?Math.round(d/cnt*100):0}%"></i></span>
+      <span class="unit-go">进入</span>
+    </button>`;
+  });
+  html += `</div></section>`;
+
+  html += `<div class="hint">练习模式选完即判题；模拟考试 90 分钟、100 题 1 分；背题模式直接看答案。学习记录只保存在当前浏览器，可在「我的」里导出备份。</div>`;
   $('#main').innerHTML = html;
   $('#bottom').style.display='none';
+  document.body.classList.remove('has-bottom');
   document.querySelectorAll('[data-open]').forEach(el=>el.onclick=()=>modeDialog(el.dataset.open));
   const hs=$('#heroStart');
   if(hs) hs.onclick=()=>{
@@ -608,6 +685,7 @@ function fmtLeft(ms){
 function curQ(){ return S.list[S.pos]; }
 function renderQuiz(){
   S.view='quiz'; S.tab='quiz';
+  document.body.dataset.view='quiz';
   document.querySelector('.tabbar').style.display='none';
   const set=getSet(S.set), q=curQ();
   const total=S.list.length;
@@ -1490,6 +1568,7 @@ function renderSearch(){
 
 /* ---------- 导航 ---------- */
 function setTabbar(tab){
+  document.body.dataset.view='tab';
   document.querySelector('.tabbar').style.display='block';
   document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on', b.dataset.tab===tab));
 }
@@ -1520,6 +1599,7 @@ document.addEventListener('keydown', e=>{
 
 /* 启动 */
 applyTheme();
+$('#headSearch').onclick = renderSearch;
 renderHome();
 </script>
 </body>
